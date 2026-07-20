@@ -1,4 +1,4 @@
-# eramdev.com — Personal Portfolio
+# Esteban Ramírez — Personal Portfolio
 
 Esteban Ramírez's personal portfolio and résumé. Built to demonstrate the technologies it claims — GSAP-orchestrated scroll narrative, bilingual EN/ES, and Awwwards-level craft with dev discipline.
 
