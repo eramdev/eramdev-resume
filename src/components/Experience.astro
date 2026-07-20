@@ -1,0 +1,200 @@
+---
+import experience from '@/data/experience.json';
+import { getLangFromUrl, useTranslations, pick, type Lang } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+
+const MONTHS_ES: Record<string, string> = {
+  January: 'Enero',
+  February: 'Febrero',
+  March: 'Marzo',
+  April: 'Abril',
+  May: 'Mayo',
+  June: 'Junio',
+  July: 'Julio',
+  August: 'Agosto',
+  September: 'Septiembre',
+  October: 'Octubre',
+  November: 'Noviembre',
+  December: 'Diciembre',
+};
+
+function formatDate(value: string): string {
+  if (value === 'Current') return t('exp.present');
+  if (lang === 'es') {
+    const [month, year] = value.split(' ');
+    return `${MONTHS_ES[month] ?? month} ${year}`;
+  }
+  return value;
+}
+
+const jobs = experience.map((job) => ({
+  ...job,
+  title: pick(job, 'title', lang) as string,
+  position: pick(job, 'position', lang) as string,
+  description: pick(job, 'description', lang) as string[],
+}));
+---
+
+<section id="experience" data-section class="experience">
+  <div class="container">
+    <h2 data-section-title>{t('exp.title')}</h2>
+
+    <div class="timeline" data-timeline>
+      <div class="timeline-rail" aria-hidden="true">
+        <div class="timeline-rail-progress" data-timeline-progress></div>
+      </div>
+
+      <ol class="timeline-list" role="list">
+        {
+          jobs.map((job) => (
+            <li class="timeline-entry" data-timeline-entry>
+              <span class="timeline-node" aria-hidden="true" />
+              <p class="mono-label mono-label--caps timeline-dates">
+                {formatDate(job.start)} — {formatDate(job.end)}
+              </p>
+              <h3 class="timeline-company">{job.title}</h3>
+              <p class="timeline-position">{job.position}</p>
+              <ul class="timeline-desc">
+                {job.description.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+              <ul class="timeline-tech" role="list">
+                {job.technologies.map((tech) => (
+                  <li class="mono-label">{tech}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    --timeline-indent: 2.25rem;
+    position: relative;
+    margin-top: var(--space-3xl);
+    padding-left: var(--timeline-indent);
+  }
+
+  .timeline-rail {
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--line);
+    border-radius: 1px;
+  }
+  .timeline-rail-progress {
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    border-radius: 1px;
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-rail-progress {
+      transform: none;
+    }
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3.5rem, 8vh, 5.5rem);
+  }
+
+  .timeline-entry {
+    position: relative;
+  }
+  .timeline-node {
+    position: absolute;
+    box-sizing: border-box;
+    left: calc(-1 * var(--timeline-indent) - 4px);
+    top: 0.45em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--line);
+    transition:
+      background-color var(--dur-state) var(--ease-out),
+      border-color var(--dur-state) var(--ease-out),
+      box-shadow var(--dur-state) var(--ease-out);
+  }
+  .timeline-entry.is-lit .timeline-node {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 12px color-mix(in oklch, var(--gold) 60%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-node {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+  }
+
+  .timeline-dates {
+    margin: 0;
+    color: var(--ink-3);
+  }
+  .timeline-company {
+    margin-top: var(--space-xs);
+  }
+  .timeline-position {
+    margin-top: var(--space-2xs);
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .timeline-desc {
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: min(62ch, 100%);
+    color: var(--ink-2);
+  }
+  .timeline-desc li {
+    padding-left: 1.1rem;
+    position: relative;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+  .timeline-desc li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    font-size: 0.5em;
+    color: var(--gold);
+  }
+
+  .timeline-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: var(--space-md) 0 0;
+    padding: 0;
+  }
+  .timeline-tech li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-3);
+  }
+</style>

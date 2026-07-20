@@ -1,0 +1,109 @@
+---
+import recommendations from '@/data/recommendations.json';
+import { getLangFromUrl, useTranslations, pick, type Lang } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+
+const LINKEDIN_RECS = 'https://www.linkedin.com/in/eramdev/details/recommendations/';
+
+// Quotes stay in their original English on both locales — they are verbatim,
+// verifiable LinkedIn recommendations; only the chrome is localized
+const recs = recommendations.map((rec) => ({
+  ...rec,
+  relation: pick(rec, 'relation', lang) as string,
+}));
+---
+
+<section id="recommendations" data-section class="recs">
+  <div class="container">
+    <h2 data-section-title>{t('recs.title')}</h2>
+
+    <div class="recs-grid">
+      {
+        recs.map((rec) => (
+          <figure class="rec" data-rec>
+            <blockquote class="rec-quote">
+              <p>{rec.quote}</p>
+            </blockquote>
+            <figcaption class="rec-meta">
+              <span class="rec-author">{rec.author}</span>
+              <span class="rec-relation mono-label mono-label--caps">
+                {rec.relation} · {rec.year}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <a class="recs-link" href={LINKEDIN_RECS} rel="noopener" target="_blank">
+      {t('recs.viewAll')} ↗
+    </a>
+  </div>
+</section>
+
+<style>
+  .recs-grid {
+    margin-top: var(--space-3xl);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: var(--space-xl);
+  }
+
+  .rec {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    padding-top: calc(var(--space-xl) + 1.6rem);
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .rec::before {
+    content: '\201C';
+    position: absolute;
+    top: 0.4rem;
+    left: var(--space-xl);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.85;
+  }
+
+  .rec-quote {
+    margin: 0;
+    flex: 1;
+  }
+  .rec-quote p {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  .rec-author {
+    display: block;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .rec-relation {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--ink-3);
+  }
+
+  .recs-link {
+    display: inline-block;
+    margin-top: var(--space-xl);
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .recs-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

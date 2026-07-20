@@ -1,0 +1,191 @@
+---
+import projects from '@/data/projects.json';
+import { getLangFromUrl, useTranslations, pick, type Lang } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+
+const featured = projects
+  .filter((p) => p.featured)
+  .map((project) => ({
+    ...project,
+    title: pick(project, 'title', lang) as string,
+    description: pick(project, 'description', lang) as string,
+    highlights: pick(project, 'highlights', lang) as string[],
+  }));
+
+const statusLabel = (status: string) =>
+  status === 'live' ? t('projects.live') : t('projects.inProgress');
+---
+
+<section id="projects" data-section class="projects">
+  <div class="container">
+    <h2 data-section-title>{t('projects.title')}</h2>
+
+    <div class="project-list">
+      {
+        featured.map((project) => (
+          <article class="project" data-project>
+            <header class="project-head">
+              <h3>{project.title}</h3>
+              <p class="mono-label mono-label--caps project-meta">
+                {project.year} · <span class={`project-status project-status--${project.status}`}>{statusLabel(project.status)}</span>
+              </p>
+            </header>
+
+            <p class="project-desc">{project.description}</p>
+
+            <ul class="project-highlights">
+              {project.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+
+            <footer class="project-foot">
+              <ul class="project-tags" role="list">
+                {project.tags.map((tag) => (
+                  <li class="mono-label">{tag}</li>
+                ))}
+              </ul>
+              {(project.links.live || project.links.github) && (
+                <p class="project-links">
+                  {project.links.live && (
+                    <a href={project.links.live} rel="noopener" target="_blank">
+                      {t('projects.visit')} ↗
+                    </a>
+                  )}
+                  {project.links.github && (
+                    <a href={project.links.github} rel="noopener" target="_blank">
+                      {t('projects.source')} ↗
+                    </a>
+                  )}
+                </p>
+              )}
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .project-list {
+    margin-top: var(--space-3xl);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project {
+    padding-block: clamp(2.5rem, 6vh, 4rem);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      'head head'
+      'desc highlights'
+      'foot foot';
+    gap: var(--space-lg) clamp(2rem, 5vw, 4rem);
+  }
+  .project:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-head {
+    grid-area: head;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-lg);
+  }
+  .project-meta {
+    margin: 0;
+    color: var(--ink-3);
+  }
+  .project-status--live {
+    color: var(--moss);
+  }
+  .project-status--in-progress {
+    color: var(--gold);
+  }
+
+  .project-desc {
+    grid-area: desc;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+
+  .project-highlights {
+    grid-area: highlights;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+  }
+  .project-highlights li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+  .project-highlights li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    font-size: 0.5em;
+    color: var(--gold);
+  }
+
+  .project-foot {
+    grid-area: foot;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) var(--space-xl);
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .project-tags li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-3);
+  }
+  .project-links {
+    margin-left: auto;
+    display: flex;
+    gap: var(--space-lg);
+  }
+  .project-links a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .project-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 760px) {
+    .project {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'head'
+        'desc'
+        'highlights'
+        'foot';
+    }
+    .project-links {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "tradestation-migration",
+    "title": "Legacy Migration Platform",
+    "description": "Migrating a large-scale C# monolith to a Go + React microservices architecture at TradeStation. Includes API gateway design, incremental rollout strategy, and zero-downtime deployments.",
+    "year": 2024,
+    "status": "in-progress",
+    "role": "Lead Engineer",
+    "tags": [
+      "Go",
+      "React",
+      "TypeScript",
+      "Docker",
+      "PostgreSQL"
+    ],
+    "highlights": [
+      "Reduced API latency by 40% on migrated services",
+      "Designed incremental migration strategy with feature flags",
+      "Built shared component library used across 3 teams"
+    ],
+    "links": {
+      "live": null,
+      "github": null
+    },
+    "featured": true,
+    "title_es": "Plataforma de Migración Legacy",
+    "description_es": "Migración de un monolito C# a gran escala hacia una arquitectura de microservicios en Go + React en TradeStation. Incluye diseño de API gateway, estrategia de rollout incremental y despliegues sin downtime.",
+    "role_es": "Ingeniero Líder",
+    "highlights_es": [
+      "Reduje la latencia de API un 40% en los servicios migrados",
+      "Diseñé la estrategia de migración incremental con feature flags",
+      "Construí una librería de componentes compartida usada por 3 equipos"
+    ]
+  },
+  {
+    "slug": "portfolio",
+    "title": "Personal Portfolio",
+    "description": "A bilingual (EN/ES) one-page portfolio and résumé built with Astro, GSAP ScrollTrigger, and Lenis smooth scroll. The hero runs a custom canvas 2D scene with a typing terminal, growing circuit traces, and particle text. Includes a dual light/dark theme and WCAG AA accessibility with a full reduced-motion fallback.",
+    "year": 2026,
+    "status": "live",
+    "role": "Designer & Developer",
+    "tags": [
+      "Astro",
+      "TypeScript",
+      "GSAP",
+      "Canvas",
+      "Lenis"
+    ],
+    "highlights": [
+      "Canvas 2D hero scene with a typing terminal, growing circuit traces, and particle text, no WebGL or libraries involved",
+      "GSAP scroll choreography with a complete reduced-motion fallback",
+      "Bilingual EN/ES with a dual light/dark OKLCH theme system"
+    ],
+    "links": {
+      "live": "https://eramweb.dev",
+      "github": null
+    },
+    "featured": true,
+    "title_es": "Portafolio Personal",
+    "description_es": "Portafolio y currículum one-page bilingüe (EN/ES), construido con Astro, GSAP ScrollTrigger y scroll suave con Lenis. El hero corre una escena personalizada en canvas 2D con terminal que escribe, trazas de circuito que crecen y texto de partículas. Incluye tema claro/oscuro dual y accesibilidad WCAG AA con fallback completo de movimiento reducido.",
+    "role_es": "Diseñador y Desarrollador",
+    "highlights_es": [
+      "Escena del hero en canvas 2D con terminal que escribe, trazas de circuito que crecen y texto de partículas, sin WebGL ni librerías",
+      "Coreografía de scroll con GSAP y fallback completo de movimiento reducido",
+      "Bilingüe EN/ES con sistema de tema claro/oscuro dual en OKLCH"
+    ]
+  }
+]

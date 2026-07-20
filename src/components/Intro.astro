@@ -1,0 +1,42 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section data-section class="intro" aria-labelledby="intro-heading">
+  <div class="container intro-grid">
+    <h2 id="intro-heading" data-section-title>{t('intro.heading')}</h2>
+    <div class="intro-body" data-intro-body>
+      <p>{t('intro.p1')}</p>
+      <p>{t('intro.p2')}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 5fr) 7fr;
+    gap: var(--space-xl) clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .intro-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+    color: var(--ink-2);
+  }
+  .intro-body p {
+    max-width: 58ch;
+  }
+
+  @media (max-width: 760px) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+import education from '@/data/education.json';
+import { getLangFromUrl, useTranslations, pick, type Lang } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+
+const MONTHS_ES: Record<string, string> = {
+  January: 'Enero',
+  February: 'Febrero',
+  March: 'Marzo',
+  April: 'Abril',
+  May: 'Mayo',
+  June: 'Junio',
+  July: 'Julio',
+  August: 'Agosto',
+  September: 'Septiembre',
+  October: 'Octubre',
+  November: 'Noviembre',
+  December: 'Diciembre',
+};
+
+function formatDate(value: string): string {
+  if (lang === 'es') {
+    const [month, year] = value.split(' ');
+    return `${MONTHS_ES[month] ?? month} ${year}`;
+  }
+  return value;
+}
+
+const entries = education.map((item) => ({
+  ...item,
+  degree: pick(item, 'degree', lang) as string,
+  field: pick(item, 'field', lang) as string,
+  description: pick(item, 'description', lang) as string,
+}));
+---
+
+<section id="education" data-section class="education">
+  <div class="container">
+    <h2 data-section-title>{t('edu.title')}</h2>
+
+    <ul class="edu-list" role="list">
+      {
+        entries.map((item) => (
+          <li class="edu-row" data-edu-row>
+            <p class="mono-label mono-label--caps edu-date">{formatDate(item.end)}</p>
+            <div>
+              <h3 class="edu-degree">
+                {item.degree}
+                <span class="edu-field"> · {item.field}</span>
+              </h3>
+              <p class="edu-institution">
+                {item.institution} — {item.location}
+              </p>
+              <p class="edu-desc">{item.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .edu-list {
+    list-style: none;
+    margin: var(--space-3xl) 0 0;
+    padding: 0;
+  }
+
+  .edu-row {
+    display: grid;
+    grid-template-columns: minmax(140px, 200px) 1fr;
+    gap: var(--space-md) var(--space-2xl);
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--line);
+  }
+  .edu-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-date {
+    margin: 0;
+    padding-top: 0.35em;
+    color: var(--ink-3);
+  }
+
+  .edu-degree {
+    font-size: var(--text-h3);
+  }
+  .edu-field {
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .edu-institution {
+    margin-top: var(--space-2xs);
+    color: var(--ink-2);
+  }
+  .edu-desc {
+    margin-top: var(--space-sm);
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 640px) {
+    .edu-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+  }
+</style>

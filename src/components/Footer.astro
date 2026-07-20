@@ -1,0 +1,60 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="mono-label">© {year} {t('footer.rights')}</p>
+    <p class="mono-label footer-note">{t('footer.note')}</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/eramdev" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/eramdev/" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:eramweb.dev@gmail.com">eramweb.dev@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-xl);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) var(--space-xl);
+  }
+  .footer-note {
+    color: var(--ink-3);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+  .footer-links a {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .footer-links a:hover {
+    color: var(--gold);
+  }
+
+  @media (max-width: 640px) {
+    .footer-links {
+      margin-left: 0;
+    }
+  }
+</style>

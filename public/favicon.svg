@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <text class="mono" x="16" y="22.5" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="13" letter-spacing="-0.5">ER</text>
+  <style>
+    .bg  { fill: oklch(0.16 0.015 45); }
+    .mono { fill: oklch(0.78 0.14 65); }
+    @media (prefers-color-scheme: light) {
+      .bg  { fill: oklch(0.985 0.003 70); }
+      .mono { fill: oklch(0.5 0.145 55); }
+    }
+  </style>
+</svg>

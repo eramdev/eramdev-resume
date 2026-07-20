@@ -1,0 +1,141 @@
+[
+  {
+    "title": "TradeStation",
+    "start": "September 2024",
+    "end": "Current",
+    "position": "Senior Software Engineer",
+    "description": [
+      "Enhance software functionality by identifying and resolving complex technical issues.",
+      "Mentor junior developers, fostering professional growth, and enhancing team productivity.",
+      "Develop scalable applications using agile methodologies for timely project delivery.",
+      "Contribute to the migration of legacy C# ASP.NET applications to modern technologies, including Go and React, improving performance, maintainability, and scalability."
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Go",
+      "C#",
+      "ASP.NET",
+      "Git",
+      "Agile"
+    ],
+    "position_es": "Ingeniero de Software Senior",
+    "description_es": [
+      "Mejoro la funcionalidad del software identificando y resolviendo problemas técnicos complejos.",
+      "Mentoreo a desarrolladores junior, impulsando su crecimiento profesional y la productividad del equipo.",
+      "Desarrollo aplicaciones escalables con metodologías ágiles para entregar proyectos a tiempo.",
+      "Contribuyo a la migración de aplicaciones legacy en C# ASP.NET a tecnologías modernas como Go y React, mejorando rendimiento, mantenibilidad y escalabilidad."
+    ]
+  },
+  {
+    "title": "SweetRush",
+    "start": "October 2019",
+    "end": "June 2024",
+    "position": "Tech Lead / Web Engineer",
+    "description": [
+      "Developed responsive, user-friendly websites, applying JavaScript, custom styling, and HTML best practices.",
+      "Mentored junior developers through regular one-on-one meetings, providing guidance on best practices, coding standards, and career growth opportunities.",
+      "Managed multiple projects simultaneously while maintaining strict deadlines and high-quality standards.",
+      "Developed HTML5 e-learning solutions using React and Adapt Learning frameworks."
+    ],
+    "technologies": [
+      "React",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "SASS",
+      "Wordpress",
+      "Adapt Learning",
+      "Git",
+      "Jira",
+      "Scrum"
+    ],
+    "position_es": "Tech Lead / Ingeniero Web",
+    "description_es": [
+      "Desarrollé sitios web responsivos y usables aplicando JavaScript, estilos a medida y buenas prácticas de HTML.",
+      "Mentoreé a desarrolladores junior en reuniones uno a uno, guiándolos en buenas prácticas, estándares de código y crecimiento profesional.",
+      "Gestioné múltiples proyectos simultáneos manteniendo plazos estrictos y altos estándares de calidad.",
+      "Desarrollé soluciones de e-learning HTML5 con React y los frameworks de Adapt Learning."
+    ]
+  },
+  {
+    "title": "Universidad Castro Carazo",
+    "start": "September 2019",
+    "end": "December 2023",
+    "position": "Professor",
+    "description": [
+      "Led courses such as Programming I, II, and III, Data Structures, Systems Analysis and Design, and Computer Architecture.",
+      "Used different learning modes and technologies to engage students in achieving learning outcomes.",
+      "Increased course relevance by incorporating real-world examples and case studies into lesson plans."
+    ],
+    "technologies": [
+      "JavaScript",
+      "React",
+      "Vue.js",
+      "Java",
+      "PHP",
+      "Laravel",
+      "C++",
+      "Git",
+      "Arduino"
+    ],
+    "position_es": "Profesor",
+    "description_es": [
+      "Impartí cursos como Programación I, II y III, Estructuras de Datos, Análisis y Diseño de Sistemas y Arquitectura de Computadores.",
+      "Usé distintos modos de aprendizaje y tecnologías para involucrar a los estudiantes en el logro de los objetivos del curso.",
+      "Aumenté la relevancia de los cursos incorporando ejemplos del mundo real y casos de estudio."
+    ]
+  },
+  {
+    "title": "Critical Mass LATAM (formerly Hangar)",
+    "title_es": "Critical Mass LATAM (antes Hangar)",
+    "start": "April 2015",
+    "end": "September 2019",
+    "position": "Intermediate Web Developer",
+    "description": [
+      "Developed front-end web solutions, including responsive design, JavaScript functionality, styling, templating, and building HTML structures from scratch, following best practices.",
+      "Served as a Content Entry Specialist and Developer for the Nissan USA team.",
+      "Front-end Developer for the Ketchum team."
+    ],
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "SASS",
+      "JavaScript",
+      "jQuery",
+      "GSAP",
+      "Wordpress",
+      "Bootstrap",
+      "Webpack",
+      "Gulp",
+      "Git"
+    ],
+    "position_es": "Desarrollador Web Intermedio",
+    "description_es": [
+      "Desarrollé soluciones front-end: diseño responsivo, funcionalidad JavaScript, estilos, plantillas y estructuras HTML desde cero, siguiendo buenas prácticas.",
+      "Especialista de contenido y desarrollador para el equipo de Nissan USA.",
+      "Desarrollador front-end para el equipo de Ketchum."
+    ]
+  },
+  {
+    "title": "Hewlett-Packard",
+    "start": "January 2013",
+    "end": "March 2015",
+    "position": "Reporting Analyst / Developer",
+    "description": [
+      "Developed Excel macros and .NET applications for process automation.",
+      "Created, managed, and analyzed sales and inventory reports for internal and external partners."
+    ],
+    "technologies": [
+      "VB.net",
+      "C#",
+      "SQL Server",
+      "Excel"
+    ],
+    "position_es": "Analista de Reportes / Desarrollador",
+    "description_es": [
+      "Desarrollé macros de Excel y aplicaciones .NET para automatización de procesos.",
+      "Creé, gestioné y analicé reportes de ventas e inventario para socios internos y externos."
+    ]
+  }
+]

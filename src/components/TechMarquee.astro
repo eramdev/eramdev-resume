@@ -1,0 +1,86 @@
+---
+import { Icon } from 'astro-icon/components';
+import { expertStack as experts } from '@/data/expert-stack';
+
+// Ambient strip between Intro and Stack.
+// Expert tier only: a teaser of the cascade below, not a replacement.
+---
+
+<aside id="tech-marquee" class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {
+      [0, 1].map(() => (
+        <div class="marquee-row">
+          {experts.map((item) => (
+            <span class="marquee-chip">
+              <Icon name={item.icon} width={15} height={15} />
+              {item.title}
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</aside>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: var(--space-lg);
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 45s linear infinite;
+  }
+  /* Two identical copies; the loop resets invisibly at -50% */
+  .marquee-row {
+    display: flex;
+    gap: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee.is-off .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: 'Martian Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const marquee = document.getElementById('tech-marquee');
+  if (marquee) {
+    // Don't burn frames while off-screen
+    new IntersectionObserver(([entry]) => {
+      marquee.classList.toggle('is-off', !entry.isIntersecting);
+    }).observe(marquee);
+  }
+</script>

@@ -1,0 +1,383 @@
+---
+import { Icon } from 'astro-icon/components';
+import technologies from '@/data/technologies.json';
+import { getLangFromUrl, useTranslations, pick, type Lang } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+
+const PROF_RANK: Record<string, number> = { expert: 0, advanced: 1, intermediate: 2, familiar: 3 };
+const PROF_LEVEL: Record<string, number> = { expert: 4, advanced: 3, intermediate: 2, familiar: 1 };
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const GROUP_TITLES_ES: Record<string, string> = {
+  Frontend: 'Frontend',
+  Backend: 'Backend',
+  Databases: 'Bases de datos',
+  Design: 'Diseño',
+  Other: 'Herramientas',
+  'AI Tools': 'Herramientas de IA',
+  Legacy: 'Legacy',
+};
+const GROUP_TITLES_EN: Record<string, string> = {
+  Frontend: 'Frontend',
+  Backend: 'Backend',
+  Databases: 'Databases',
+  Design: 'Design',
+  Other: 'Tooling',
+  'AI Tools': 'AI Tools',
+  Legacy: 'Legacy',
+};
+
+const isLegacy = (item: object) => (item as { legacy?: boolean }).legacy === true;
+const sortItems = <T extends { proficiency: string; title: string }>(items: T[]) =>
+  [...items].sort(
+    (a, b) => (PROF_RANK[a.proficiency] ?? 9) - (PROF_RANK[b.proficiency] ?? 9) || a.title.localeCompare(b.title)
+  );
+const localize = <T extends object>(item: T) => ({ ...item, description: pick(item, 'description', lang) as string });
+
+// Items flagged "legacy" keep their category in the data but render in a
+// quiet archive group at the end — shipped with, no longer the daily stack
+const groups = technologies.map((group) => ({
+  key: group.title,
+  title: lang === 'es' ? GROUP_TITLES_ES[group.title] ?? group.title : GROUP_TITLES_EN[group.title] ?? group.title,
+  items: sortItems(group.items.filter((item) => !isLegacy(item))).map(localize),
+}));
+const legacyItems = sortItems(technologies.flatMap((group) => group.items.filter(isLegacy))).map(localize);
+if (legacyItems.length) {
+  groups.push({
+    key: 'Legacy',
+    title: lang === 'es' ? GROUP_TITLES_ES.Legacy : GROUP_TITLES_EN.Legacy,
+    items: legacyItems,
+  });
+}
+
+const legacyNote =
+  lang === 'es'
+    ? 'Tecnologías con las que he entregado proyectos, ya fuera de mi stack diario.'
+    : "Technologies I've shipped with, no longer part of my daily stack.";
+
+const profLabel = (p: string) => t(`prof.${p}` as Parameters<typeof t>[0]);
+---
+
+<section id="stack" data-section class="stack">
+  <div class="container">
+    <h2 data-section-title>{t('stack.title')}</h2>
+    <p class="stack-hint">{t('stack.hint')}</p>
+
+    <div class="stack-groups">
+      {
+        groups.map((group) => (
+          <div class={`stack-group${group.key === 'Legacy' ? ' stack-group--legacy' : ''}`} data-stack-group>
+            <p class="stack-group-label mono-label mono-label--caps">
+              {group.title} <span class="stack-group-count">{group.items.length}</span>
+            </p>
+            {group.key === 'Legacy' && <p class="stack-group-note">{legacyNote}</p>}
+            <div class="stack-cascade">
+              {group.items.map((item) => (
+                <button
+                  class={`tech tech--${item.proficiency}`}
+                  data-stack-item
+                  data-dialog={`tech-${slugify(item.title)}`}
+                  aria-haspopup="dialog"
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    groups.map((group) =>
+      group.items.map((item) => {
+        const slug = slugify(item.title);
+        return (
+          <dialog class="tech-dialog" id={`tech-${slug}`} aria-labelledby={`tech-${slug}-title`}>
+            <div class="tech-dialog-head">
+              <span class="tech-dialog-icon" aria-hidden="true">
+                <Icon name={item.icon} width={30} height={30} />
+              </span>
+              <div>
+                <h3 id={`tech-${slug}-title`}>{item.title}</h3>
+                <p class="tech-dialog-prof mono-label">
+                  <span class="tech-dialog-meter" aria-hidden="true">
+                    {[1, 2, 3, 4].map((n) => (
+                      <span class={n <= (PROF_LEVEL[item.proficiency] ?? 1) ? 'lit' : ''}>◆</span>
+                    ))}
+                  </span>
+                  {profLabel(item.proficiency)}
+                </p>
+              </div>
+              <button class="tech-dialog-close" data-dialog-close aria-label={t('stack.close')}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 3l10 10M13 3L3 13" />
+                </svg>
+              </button>
+            </div>
+            <p class="tech-dialog-desc">{item.description}</p>
+            <ul class="tech-dialog-tags" role="list">
+              {item.tags.map((tag) => (
+                <li class="mono-label">{tag}</li>
+              ))}
+            </ul>
+            <a class="tech-dialog-link" href={item.url} rel="noopener" target="_blank">
+              {t('stack.visit')} ↗
+            </a>
+          </dialog>
+        );
+      })
+    )
+  }
+</section>
+
+<style>
+  .stack-hint {
+    margin-top: var(--space-md);
+    color: var(--ink-2);
+    max-width: 48ch;
+  }
+
+  .stack-groups {
+    margin-top: var(--space-3xl);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 7vh, 5rem);
+  }
+
+  .stack-group {
+    display: grid;
+    grid-template-columns: minmax(140px, 200px) 1fr;
+    gap: var(--space-lg) var(--space-2xl);
+    align-items: start;
+  }
+  .stack-group-label {
+    margin: 0;
+    padding-top: 0.6em;
+    border-top: 1px solid var(--line);
+  }
+  .stack-group-count {
+    color: var(--gold);
+    margin-left: 0.35rem;
+  }
+
+  .stack-cascade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: clamp(1rem, 2.5vw, 1.75rem);
+    row-gap: 0.5rem;
+  }
+
+  /* Legacy archive: shipped-with tech, rendered quiet and uniform —
+     the cascade's type scale is reserved for the current stack */
+  .stack-group--legacy .stack-group-note {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 0.9rem;
+  }
+  .stack-group--legacy .stack-cascade {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .stack-group--legacy .tech {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-3);
+  }
+  .stack-group--legacy .tech:hover,
+  .stack-group--legacy .tech:focus-visible {
+    color: var(--gold);
+  }
+
+  .tech {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .tech:hover,
+  .tech:focus-visible {
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .tech--expert {
+    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .tech--advanced {
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    font-weight: 650;
+  }
+  .tech--intermediate {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-weight: 550;
+    color: var(--ink-2);
+  }
+  .tech--familiar {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+
+  /* ── Dialog ── */
+  .tech-dialog {
+    width: min(30rem, calc(100vw - 2.5rem));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--ink);
+    padding: var(--space-xl);
+  }
+  .tech-dialog::backdrop {
+    background: color-mix(in oklch, var(--bg) 55%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .tech-dialog-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  .tech-dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .tech-dialog-prof {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+  .tech-dialog-meter {
+    letter-spacing: 0.15em;
+    color: var(--line);
+  }
+  .tech-dialog-meter .lit {
+    color: var(--gold);
+  }
+
+  .tech-dialog-close {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .tech-dialog-close:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .tech-dialog-desc {
+    margin-top: var(--space-lg);
+    color: var(--ink-2);
+  }
+
+  .tech-dialog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: var(--space-lg) 0 0;
+    padding: 0;
+  }
+  .tech-dialog-tags li {
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .tech-dialog-link {
+    display: inline-block;
+    margin-top: var(--space-lg);
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .tech-dialog-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 760px) {
+    .stack-group {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .stack-group--legacy .stack-group-note,
+    .stack-group--legacy .stack-cascade {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .tech--expert {
+      font-size: clamp(1.9rem, 8vw, 2.4rem);
+    }
+    .tech--advanced {
+      font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+    }
+  }
+</style>
+
+<script>
+  // Native <dialog> handles focus trap and Esc; we add open/close/backdrop.
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+
+    const opener = target.closest<HTMLElement>('[data-dialog]');
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.dialog!) as HTMLDialogElement | null;
+      dialog?.showModal();
+      return;
+    }
+
+    const closer = target.closest<HTMLElement>('[data-dialog-close]');
+    if (closer) {
+      closer.closest('dialog')?.close();
+      return;
+    }
+
+    // Click on the backdrop (the dialog element itself, outside its padding box content)
+    if (target instanceof HTMLDialogElement && target.open) {
+      const r = target.getBoundingClientRect();
+      const inside =
+        e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) target.close();
+    }
+  });
+</script>

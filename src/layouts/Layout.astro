@@ -1,0 +1,332 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { getLangFromUrl, useTranslations } from '@/i18n/ui';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, ogImage } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const description = Astro.props.description ?? t('meta.description');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const enUrl = new URL('/', Astro.site).href;
+const esUrl = new URL('/es/', Astro.site).href;
+const ogLocale = lang === 'es' ? 'es_CR' : 'en_US';
+const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_CR';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Esteban Ramírez',
+  url: 'https://eramweb.dev',
+  jobTitle: lang === 'es' ? 'Desarrollador Full-Stack Senior' : 'Senior Full-Stack Developer',
+  knowsAbout: ['React', 'TypeScript', 'Go', 'Node.js', 'C#', 'ASP.NET'],
+  sameAs: [
+    'https://github.com/eramdev',
+    'https://www.linkedin.com/in/eramdev/',
+  ],
+  email: 'mailto:eramweb.dev@gmail.com',
+  address: { '@type': 'PostalAddress', addressCountry: 'CR' },
+};
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Esteban Ramírez" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#29201a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f5" />
+
+    <!-- Canonical & hreflang -->
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Esteban Ramírez" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).href} />}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, Astro.site).href} />}
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Martian+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Apply saved theme before first paint -->
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem('er-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved ?? (prefersDark ? 'dark' : 'light'));
+      })();
+    </script>
+  </head>
+  <body>
+    <canvas id="bg-circuit" aria-hidden="true"></canvas>
+    <a href="#main-content" class="skip-link">{t('skip')}</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  /* ─── BRASA DESIGN TOKENS ──────────────────────────── */
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --bg: oklch(0.16 0.015 45);
+    --surface: oklch(0.2 0.02 45);
+    --surface-2: oklch(0.25 0.025 48);
+    --ink: oklch(0.95 0.01 70);
+    --ink-2: oklch(0.78 0.02 60);
+    --ink-3: oklch(0.62 0.025 55);
+    --gold: oklch(0.78 0.14 65);
+    --gold-strong: oklch(0.85 0.13 70);
+    --moss: oklch(0.68 0.11 45);
+    --line: oklch(0.3 0.03 50);
+    --on-gold: oklch(0.22 0.04 55);
+    --body-weight: 430;
+    --body-leading: 1.7;
+    --mist-a: oklch(0.23 0.03 45 / 0.55);
+    --mist-b: oklch(0.3 0.06 65 / 0.2);
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+    --bg: oklch(0.985 0.003 70);
+    --surface: oklch(0.94 0.012 65);
+    --surface-2: oklch(0.91 0.015 60);
+    --ink: oklch(0.23 0.025 50);
+    --ink-2: oklch(0.42 0.03 50);
+    --ink-3: oklch(0.53 0.035 52);
+    --gold: oklch(0.5 0.145 55);
+    --gold-strong: oklch(0.44 0.14 50);
+    --moss: oklch(0.45 0.12 40);
+    --line: oklch(0.88 0.02 60);
+    --on-gold: oklch(0.99 0.005 70);
+    --body-weight: 400;
+    --body-leading: 1.65;
+    --mist-a: oklch(0.93 0.025 60 / 0.7);
+    --mist-b: oklch(0.9 0.05 75 / 0.35);
+  }
+
+  :root {
+    /* Type */
+    --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-mono: 'Martian Mono', ui-monospace, monospace;
+    --text-display: clamp(3rem, 8.5vw, 6rem);
+    --text-h2: clamp(2.1rem, 5vw, 3.4rem);
+    --text-h3: clamp(1.35rem, 2.4vw, 1.8rem);
+    --text-body: 1.0625rem;
+    --text-sm: 0.9rem;
+    --text-mono: 0.8125rem;
+
+    /* Space (4pt scale) */
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-section: clamp(6rem, 14vh, 10rem);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-fast: 150ms;
+    --dur-state: 250ms;
+
+    /* Z scale */
+    --z-header: 100;
+    --z-skip: 200;
+  }
+
+  /* ─── BASE ─────────────────────────────────────────── */
+  html {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    background-color: var(--bg);
+    color: var(--ink);
+    scrollbar-gutter: stable;
+    transition: background-color var(--dur-state) var(--ease-out);
+  }
+
+  /* The body stays transparent so the fixed #bg-circuit (z-index -1)
+     can sit between the html background and the content. */
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--text-body);
+    font-weight: var(--body-weight);
+    line-height: var(--body-leading);
+    transition: color var(--dur-state) var(--ease-out);
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: var(--text-display);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  p {
+    margin: 0;
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--moss);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--on-gold);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+  }
+  .mono-label--caps {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .container {
+    width: min(1120px, 92vw);
+    margin-inline: auto;
+  }
+  .prose {
+    width: min(68ch, 92vw);
+  }
+
+  section[data-section] {
+    padding-block: var(--space-section);
+  }
+
+  /* ─── BACKGROUND CIRCUIT ───────────────────────────── */
+  /* Fixed whisper-faint copper traces behind every section; the body
+     background propagates to the viewport, so z-index -1 still paints
+     above it while staying under all in-flow content. */
+  #bg-circuit {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-out);
+  }
+  #bg-circuit.is-ready {
+    opacity: 1;
+  }
+
+  /* ─── SKIP LINK ────────────────────────────────────── */
+  .skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: var(--z-skip);
+    padding: 0.6rem 1.2rem;
+    background: var(--gold);
+    color: var(--on-gold);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    border-radius: 0 0 0.5rem 0.5rem;
+    text-decoration: none;
+    transition: top var(--dur-fast) var(--ease-out);
+  }
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* ─── REDUCED MOTION ───────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script>
+  import { initMotion } from '@/scripts/motion';
+  import { startBgCircuit } from '@/scripts/bg-circuit';
+
+  initMotion();
+
+  const bg = document.getElementById('bg-circuit') as HTMLCanvasElement | null;
+  if (bg) startBgCircuit(bg);
+</script>

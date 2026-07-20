@@ -1,0 +1,24 @@
+[
+  {
+    "degree": "Bachelor's Degree",
+    "field": "Business Computing",
+    "institution": "Universidad De Costa Rica",
+    "location": "San Ramón, Costa Rica",
+    "end": "April 2018",
+    "description": "Assistant Professor in several courses, such as Programming I & II.",
+    "degree_es": "Bachillerato Universitario",
+    "field_es": "Informática Empresarial",
+    "description_es": "Profesor asistente en varios cursos, como Programación I y II."
+  },
+  {
+    "degree": "English Now",
+    "field": "Language Certificate",
+    "institution": "Centro Cultural Costarricense Norteamericano",
+    "location": "San José, Costa Rica",
+    "end": "December 2015",
+    "description": "Intermediate language skills, writing, and speaking more than 85%.",
+    "degree_es": "English Now",
+    "field_es": "Certificado de Idioma",
+    "description_es": "Dominio intermedio del idioma: escritura y conversación por encima del 85%."
+  }
+]

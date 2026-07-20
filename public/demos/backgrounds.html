@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>16 Background Variants — Esteban Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#070a10;color:#fff;padding-bottom:5rem}
+
+.hero{text-align:center;padding:3rem 1rem 2rem}
+.hero h1{font-size:2rem;font-weight:800;letter-spacing:-0.03em}
+.hero h1 span{color:#00e6ff}
+.hero p{color:rgba(255,255,255,.4);font-size:.85rem;margin-top:.4rem}
+
+.section-header{
+  display:flex;align-items:center;gap:1rem;
+  padding:2.5rem 2rem 1.2rem;max-width:1320px;margin:0 auto
+}
+.section-header h2{font-size:1.1rem;font-weight:700;white-space:nowrap}
+.section-header::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.badge{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:9999px;white-space:nowrap}
+.b1{background:rgba(0,230,255,.12);color:#00e6ff}
+.b2{background:rgba(168,85,247,.12);color:#a855f7}
+.b3{background:rgba(34,197,94,.12);color:#22c55e}
+.b4{background:rgba(251,146,60,.12);color:#fb923c}
+
+.grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+  padding:0 2rem;max-width:1320px;margin:0 auto
+}
+
+.card{border-radius:.875rem;overflow:hidden;border:1px solid rgba(255,255,255,.07);
+  background:#0c111a;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:rgba(255,255,255,.18);box-shadow:0 8px 40px rgba(0,0,0,.4)}
+
+.preview{position:relative;height:320px;overflow:hidden;cursor:crosshair}
+.preview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* blob divs for option 2 variants */
+.blob-layer{position:absolute;inset:0;pointer-events:none}
+.bl{position:absolute;border-radius:9999px;mix-blend-mode:screen}
+
+.mock{
+  position:absolute;bottom:1.5rem;left:1.75rem;z-index:20;pointer-events:none;
+  text-shadow:0 2px 12px rgba(0,0,0,.8)
+}
+.mock-ey{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:#00e6ff;margin-bottom:.4rem;display:flex;align-items:center;gap:.45rem}
+.mock-ey::before{content:'';display:block;width:1.2rem;height:2px;background:#00e6ff;border-radius:9999px}
+.mock-nm{font-size:2.4rem;font-weight:800;line-height:.95;letter-spacing:-.03em;
+  background:linear-gradient(135deg,#00e6ff 0%,#fff 55%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.info{padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,.06)}
+.info .num{font-size:.62rem;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.25);margin-bottom:.25rem}
+.info h3{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.info p{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.5}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>16 Background <span>Variants</span></h1>
+  <p>4 grupos × 4 variantes — hover / click en cada preview para interactuar</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     GROUP 1 — PARTICLE NETWORKS
+════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="badge b1">Grupo 1</span>
+  <h2>Particle Networks</h2>
+</div>
+<div class="grid">
+
+  <!-- 1A: Classic Web -->
+  <div class="card">
+    <div class="preview" id="p1a">
+      <canvas id="c1a"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">1 — A</div><h3>Classic Web</h3><p>Red de partículas cian, líneas cuando se acercan, mouse las repele suavemente.</p></div>
+  </div>
+
+  <!-- 1B: Galaxy Clusters -->
+  <div class="card">
+    <div class="preview" id="p1b">
+      <canvas id="c1b"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">1 — B</div><h3>Galaxy Clusters</h3><p>Partículas orbitando centros de gravedad invisibles con destello supernova. Tonos violeta y azul profundo.</p></div>
+  </div>
+
+  <!-- 1C: Electric Storm -->
+  <div class="card">
+    <div class="preview" id="p1c">
+      <canvas id="c1c"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">1 — C</div><h3>Electric Storm</h3><p>Partículas rápidas, conexiones que destellan blanco al formarse, rayos aleatorios entre nodos.</p></div>
+  </div>
+
+  <!-- 1D: Fireflies -->
+  <div class="card">
+    <div class="preview" id="p1d">
+      <canvas id="c1d"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">1 — D</div><h3>Fireflies + Trails</h3><p>Orbes grandes con halos suaves y estelas que se desvanecen. Movimiento orgánico lento. Atmósfera mágica.</p></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     GROUP 2 — FLUID GRADIENTS
+════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="badge b2">Grupo 2</span>
+  <h2>Fluid Gradients</h2>
+</div>
+<div class="grid">
+
+  <!-- 2A: Soft Blobs -->
+  <div class="card">
+    <div class="preview" id="p2a" style="background:#050d1a">
+      <div class="blob-layer" id="bl2a"></div>
+      <canvas id="c2a" style="opacity:.025;z-index:1"></canvas>
+      <div class="mock" style="z-index:10"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">2 — A</div><h3>Soft Blobs</h3><p>Burbujas de gradiente flotando lentamente. Minimalista, elegante. El movimiento es casi imperceptible.</p></div>
+  </div>
+
+  <!-- 2B: Aurora Borealis -->
+  <div class="card">
+    <div class="preview" id="p2b" style="background:#020812">
+      <canvas id="c2b"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">2 — B</div><h3>Aurora Borealis</h3><p>Bandas horizontales de luz que fluyen (verde → cian → violeta). Shimmer de líneas de escán sutiles.</p></div>
+  </div>
+
+  <!-- 2C: Vortex Swirl -->
+  <div class="card">
+    <div class="preview" id="p2c" style="background:#030810">
+      <canvas id="c2c"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">2 — C</div><h3>Vortex Swirl</h3><p>Gradientes en espiral girando alrededor de un centro. Aspecto hipnótico y futurista.</p></div>
+  </div>
+
+  <!-- 2D: Bioluminescent Ocean -->
+  <div class="card">
+    <div class="preview" id="p2d" style="background:#020610">
+      <canvas id="c2d"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">2 — D</div><h3>Bioluminescent Ocean</h3><p>Ondas que brillan desde abajo como bioluminiscencia marina. Partículas de luz flotando hacia arriba.</p></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     GROUP 3 — DOT GRIDS
+════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="badge b3">Grupo 3</span>
+  <h2>Dot Grids</h2>
+</div>
+<div class="grid">
+
+  <!-- 3A: Sine Waves -->
+  <div class="card">
+    <div class="preview" id="p3a">
+      <canvas id="c3a"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">3 — A</div><h3>Sine Waves + Ripple</h3><p>Cuadrícula ondulando. Click genera ripples. Minimalista y técnico.</p></div>
+  </div>
+
+  <!-- 3B: Matrix Rain -->
+  <div class="card">
+    <div class="preview" id="p3b">
+      <canvas id="c3b"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">3 — B</div><h3>Matrix Code Rain</h3><p>Columnas de caracteres binarios y símbolos cayendo. Clásico hacker aesthetic, muy dev.</p></div>
+  </div>
+
+  <!-- 3C: Flow Field -->
+  <div class="card">
+    <div class="preview" id="p3c">
+      <canvas id="c3c"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">3 — C</div><h3>Perlin Flow Field</h3><p>Miles de puntos siguiendo un campo vectorial generativo. Flujo orgánico, como viento o agua invisible.</p></div>
+  </div>
+
+  <!-- 3D: Pulse Rings -->
+  <div class="card">
+    <div class="preview" id="p3d">
+      <canvas id="c3d"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">3 — D</div><h3>Radar Pulse + Grid</h3><p>Pulso radar desde el centro + cuadrícula hexagonal. Mouse crea nuevos orígenes de pulso.</p></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     GROUP 4 — THREE.JS 3D
+════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="badge b4">Grupo 4</span>
+  <h2>Three.js 3D</h2>
+</div>
+<div class="grid">
+
+  <!-- 4A: Wireframe Solids -->
+  <div class="card">
+    <div class="preview" id="p4a">
+      <canvas id="c4a"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">4 — A</div><h3>Wireframe Solids</h3><p>Icosaedros, octaedros y tetraedros wireframe flotando. Parallax con mouse. Clásico portfolio dev.</p></div>
+  </div>
+
+  <!-- 4B: DNA Helix -->
+  <div class="card">
+    <div class="preview" id="p4b">
+      <canvas id="c4b"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">4 — B</div><h3>DNA Double Helix</h3><p>Hélice doble de esferas brillantes rotando lentamente. Puentes entre las cadenas. Futurista y técnico.</p></div>
+  </div>
+
+  <!-- 4C: Galaxy Spiral -->
+  <div class="card">
+    <div class="preview" id="p4c">
+      <canvas id="c4c"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">4 — C</div><h3>Galaxy Spiral</h3><p>Galaxia 3D con brazos espirales de partículas. Rotación lenta. El fondo de universo más épico.</p></div>
+  </div>
+
+  <!-- 4D: Glitch Grid -->
+  <div class="card">
+    <div class="preview" id="p4d">
+      <canvas id="c4d"></canvas>
+      <div class="mock"><div class="mock-ey">Senior Full-Stack Dev</div><div class="mock-nm">Esteban<br>Ramírez</div></div>
+    </div>
+    <div class="info"><div class="num">4 — D</div><h3>Cyber Grid Terrain</h3><p>Terreno de malla 3D deformándose con ondas. Perspectiva inmersiva. Estética cyberpunk/TRON.</p></div>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════
+function fit(canvas, container) {
+  canvas.width  = container.offsetWidth;
+  canvas.height = container.offsetHeight;
+}
+function mouse(container) {
+  const m = { x: -9999, y: -9999, down: false };
+  container.addEventListener('mousemove', e => {
+    const r = container.getBoundingClientRect();
+    m.x = e.clientX - r.left; m.y = e.clientY - r.top;
+  });
+  container.addEventListener('mouseleave', () => { m.x = -9999; m.y = -9999; });
+  container.addEventListener('mousedown', e => {
+    const r = container.getBoundingClientRect();
+    m.cx = e.clientX - r.left; m.cy = e.clientY - r.top; m.down = true;
+    setTimeout(() => m.down = false, 20);
+  });
+  return m;
+}
+
+// ══════════════════════════════════════════
+// 1A — Classic Web
+// ══════════════════════════════════════════
+(function(){
+  const cv = document.getElementById('c1a'), ct = document.getElementById('p1a');
+  fit(cv, ct);
+  const ctx = cv.getContext('2d'), m = mouse(ct);
+  const W = cv.width, H = cv.height;
+  const n = Math.floor(W*H/7500);
+  const pts = Array.from({length:n},()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.45, vy:(Math.random()-.5)*.45,
+    r:Math.random()*1.4+.7
+  }));
+  function draw() {
+    ctx.fillStyle='#050d1a'; ctx.fillRect(0,0,W,H);
+    pts.forEach((p,i)=>{
+      const dx=p.x-m.x, dy=p.y-m.y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130){const f=(130-d)/130;p.vx+=dx/d*f*.3;p.vy+=dy/d*f*.3;}
+      p.vx*=.978; p.vy*=.978;
+      p.x=(p.x+p.vx+W)%W; p.y=(p.y+p.vy+H)%H;
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],ex=p.x-q.x,ey=p.y-q.y,ed=Math.sqrt(ex*ex+ey*ey);
+        if(ed<110){
+          ctx.strokeStyle=`rgba(0,230,255,${(1-ed/110)*.4})`;
+          ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+        }
+      }
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,230,255,.85)';ctx.fill();
+    });
+    if(m.x>0){
+      const g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,130);
+      g.addColorStop(0,'rgba(0,230,255,.07)');g.addColorStop(1,'rgba(0,230,255,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(m.x,m.y,130,0,Math.PI*2);ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════
+// 1B — Galaxy Clusters
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c1b'),ct=document.getElementById('p1b');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d'),m=mouse(ct);
+  const W=cv.width,H=cv.height;
+  const COLORS=['rgba(168,85,247','rgba(99,102,241','rgba(59,130,246','rgba(0,230,255'];
+  // attractors
+  const attractors=[
+    {x:W*.25,y:H*.35,m:1.2},{x:W*.72,y:H*.55,m:1.0},{x:W*.5,y:H*.2,m:.8}
+  ];
+  const pts=Array.from({length:180},()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.8, vy:(Math.random()-.5)*.8,
+    r:Math.random()*2+.5,
+    ci:Math.floor(Math.random()*COLORS.length),
+    trail:[]
+  }));
+  let supernovas=[];
+  let t=0;
+  function draw(){
+    ctx.fillStyle='rgba(3,5,16,.18)';ctx.fillRect(0,0,W,H);
+    if(Math.random()<.002){
+      const a=attractors[Math.floor(Math.random()*attractors.length)];
+      supernovas.push({x:a.x+(Math.random()-.5)*60,y:a.y+(Math.random()-.5)*60,r:0,max:80,alpha:1});
+    }
+    supernovas=supernovas.filter(s=>{
+      s.r+=2.5;s.alpha=Math.max(0,1-s.r/s.max);
+      if(s.alpha<=0)return false;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(255,255,200,${s.alpha*.6})`;ctx.lineWidth=1;ctx.stroke();
+      return true;
+    });
+    attractors.forEach(a=>{
+      const ox=Math.sin(t*.0005+a.m)*30,oy=Math.cos(t*.0004+a.m)*25;
+      a.cx=a.x+ox;a.cy=a.y+oy;
+    });
+    pts.forEach(p=>{
+      attractors.forEach(a=>{
+        const dx=a.cx-p.x,dy=a.cy-p.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d>5&&d<180){const f=a.m*0.06/(d*.1);p.vx+=dx/d*f;p.vy+=dy/d*f;}
+      });
+      p.vx*=.96;p.vy*=.96;
+      p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;
+      const c=COLORS[p.ci];
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`${c},.9)`;ctx.fill();
+      // glow on big ones
+      if(p.r>1.8){
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r*3,0,Math.PI*2);
+        ctx.fillStyle=`${c},.06)`;ctx.fill();
+      }
+    });
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════
+// 1C — Electric Storm
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c1c'),ct=document.getElementById('p1c');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d'),m=mouse(ct);
+  const W=cv.width,H=cv.height;
+  const pts=Array.from({length:60},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*1.8,vy:(Math.random()-.5)*1.8,
+    r:Math.random()*1.5+.5,life:0
+  }));
+  const flashes=[];
+  let t=0;
+  function bolt(x1,y1,x2,y2,alpha,depth){
+    if(depth<0||alpha<.05)return;
+    ctx.strokeStyle=`rgba(180,220,255,${alpha})`;
+    ctx.lineWidth=depth*.8;
+    ctx.shadowBlur=depth>1?8:0;ctx.shadowColor='rgba(150,200,255,.8)';
+    ctx.beginPath();ctx.moveTo(x1,y1);
+    const mx=(x1+x2)/2+(Math.random()-.5)*30;
+    const my=(y1+y2)/2+(Math.random()-.5)*30;
+    ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();
+    ctx.shadowBlur=0;
+    if(Math.random()<.4){bolt(x1,y1,mx+(Math.random()-.5)*40,my+(Math.random()-.5)*40,alpha*.5,depth-1);}
+  }
+  function draw(){
+    ctx.fillStyle='rgba(2,4,14,.22)';ctx.fillRect(0,0,W,H);
+    pts.forEach((p,i)=>{
+      p.vx*=.97;p.vy*=.97;
+      const dx=p.x-m.x,dy=p.y-m.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<100){p.vx+=dx/d*.4;p.vy+=dy/d*.4;}
+      p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;
+      p.life++;
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],ex=p.x-q.x,ey=p.y-q.y,ed=Math.sqrt(ex*ex+ey*ey);
+        if(ed<90){
+          const a=(1-ed/90)*.6;
+          // flash on close approach
+          if(ed<20&&Math.random()<.08)flashes.push({x1:p.x,y1:p.y,x2:q.x,y2:q.y,a:.9,decay:.06});
+          ctx.strokeStyle=`rgba(100,180,255,${a*.5})`;
+          ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+        }
+      }
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(100,200,255,.9)`;ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*2.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(100,200,255,.06)`;ctx.fill();
+    });
+    for(let k=flashes.length-1;k>=0;k--){
+      const f=flashes[k];
+      bolt(f.x1,f.y1,f.x2,f.y2,f.a,2);
+      f.a-=f.decay;
+      if(f.a<=0)flashes.splice(k,1);
+    }
+    if(Math.random()<.007){
+      const p=pts[Math.floor(Math.random()*pts.length)];
+      const q=pts[Math.floor(Math.random()*pts.length)];
+      bolt(p.x,p.y,q.x,q.y,.9,3);
+    }
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════
+// 1D — Fireflies + Trails
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c1d'),ct=document.getElementById('p1d');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d'),m=mouse(ct);
+  const W=cv.width,H=cv.height;
+  const COLS=['0,230,255','180,255,180','255,200,100','200,150,255'];
+  const flies=Array.from({length:28},(_,i)=>({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    r:Math.random()*3+2,
+    ci:i%COLS.length,
+    trail:[],
+    pulse:Math.random()*Math.PI*2,
+    pulseSpeed:.015+Math.random()*.02
+  }));
+  function draw(){
+    ctx.fillStyle='rgba(3,8,20,.14)';ctx.fillRect(0,0,W,H);
+    flies.forEach(f=>{
+      // gentle wander
+      f.vx+=(Math.random()-.5)*.04;f.vy+=(Math.random()-.5)*.04;
+      f.vx*=.97;f.vy*=.97;
+      const dx=f.x-m.x,dy=f.y-m.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<80){f.vx+=dx/d*.08;f.vy+=dy/d*.08;}
+      f.x+=f.vx;f.y+=f.vy;
+      if(f.x<0)f.x=W;if(f.x>W)f.x=0;
+      if(f.y<0)f.y=H;if(f.y>H)f.y=0;
+      f.trail.push({x:f.x,y:f.y});
+      if(f.trail.length>30)f.trail.shift();
+      f.pulse+=f.pulseSpeed;
+      const glow=.5+Math.sin(f.pulse)*.5;
+      const c=COLS[f.ci];
+      // trail
+      for(let t=0;t<f.trail.length;t++){
+        const pt=f.trail[t];const a=(t/f.trail.length)*glow*.25;
+        ctx.beginPath();ctx.arc(pt.x,pt.y,(t/f.trail.length)*f.r*.6,0,Math.PI*2);
+        ctx.fillStyle=`rgba(${c},${a})`;ctx.fill();
+      }
+      // outer glow
+      const gr=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*6*glow);
+      gr.addColorStop(0,`rgba(${c},${.2*glow})`);
+      gr.addColorStop(1,`rgba(${c},0)`);
+      ctx.fillStyle=gr;ctx.beginPath();ctx.arc(f.x,f.y,f.r*6*glow,0,Math.PI*2);ctx.fill();
+      // core
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c},${glow})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════
+// 2A — Soft Blobs (canvas animation)
+// ══════════════════════════════════════════
+(function(){
+  const cont=document.getElementById('bl2a');
+  const configs=[
+    {w:300,h:300,top:-80,right:-60,col:'rgba(0,230,255,.2)',r:0,sp:.0008,amp:55},
+    {w:240,h:240,bottom:-50,left:-40,col:'rgba(0,100,210,.17)',r:1.2,sp:.0006,amp:45},
+    {w:180,h:180,top:'40%',left:'30%',col:'rgba(0,230,255,.11)',r:2.4,sp:.001,amp:35},
+    {w:200,h:200,top:'18%',left:'12%',col:'rgba(130,0,255,.14)',r:3.8,sp:.0007,amp:50},
+    {w:220,h:220,bottom:'8%',right:'12%',col:'rgba(0,180,255,.13)',r:5.0,sp:.0009,amp:42},
+  ];
+  const blobs=configs.map((c,i)=>{
+    const d=document.createElement('div');
+    d.className='bl';
+    d.style.cssText=`width:${c.w}px;height:${c.h}px;background:${c.col};filter:blur(55px);`;
+    if(c.top!==undefined)d.style.top=typeof c.top==='number'?c.top+'px':c.top;
+    if(c.bottom!==undefined)d.style.bottom=typeof c.bottom==='number'?c.bottom+'px':c.bottom;
+    if(c.left!==undefined)d.style.left=typeof c.left==='number'?c.left+'px':c.left;
+    if(c.right!==undefined)d.style.right=typeof c.right==='number'?c.right+'px':c.right;
+    cont.appendChild(d);
+    return{el:d,...c};
+  });
+  function tick(ts){
+    blobs.forEach(b=>{
+      const ox=Math.sin(ts*b.sp+b.r)*b.amp;
+      const oy=Math.cos(ts*b.sp*1.3+b.r)*b.amp;
+      b.el.style.transform=`translate(${ox}px,${oy}px)scale(${1+Math.sin(ts*b.sp*2)*.07})`;
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  // noise
+  const nc=document.getElementById('c2a');
+  const ct=document.getElementById('p2a');
+  nc.width=200;nc.height=200;
+  const nctx=nc.getContext('2d');
+  const id=nctx.createImageData(200,200);
+  for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255|0;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}
+  nctx.putImageData(id,0,0);
+})();
+
+// ══════════════════════════════════════════
+// 2B — Aurora Borealis
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c2b'),ct=document.getElementById('p2b');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const BANDS=[
+    {y:.25,col:[0,255,120],amp:40,sp:.0009,phase:0,width:80},
+    {y:.4,col:[0,200,255],amp:50,sp:.0007,phase:1.2,width:100},
+    {y:.55,col:[100,80,255],amp:35,sp:.0011,phase:2.4,width:70},
+    {y:.35,col:[0,255,180],amp:30,sp:.0006,phase:3.6,width:60},
+    {y:.6,col:[180,50,255],amp:25,sp:.0013,phase:0.8,width:55},
+  ];
+  function draw(ts){
+    ctx.fillStyle='#020812';ctx.fillRect(0,0,W,H);
+    // stars
+    if(!draw._stars){
+      draw._stars=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H*.5,r:Math.random()*.8+.2}));
+    }
+    draw._stars.forEach(s=>{
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${.2+Math.random()*.1})`;ctx.fill();
+    });
+    BANDS.forEach(b=>{
+      const cx=ts*b.sp+b.phase;
+      const points=[];
+      for(let x=0;x<=W;x+=8){
+        const wave=Math.sin(x*.006+cx)*b.amp+Math.sin(x*.012+cx*1.3)*b.amp*.4;
+        points.push({x,y:H*b.y+wave});
+      }
+      const gr=ctx.createLinearGradient(0,H*b.y-b.width,0,H*b.y+b.width);
+      const [r,g,bv]=b.col;
+      const bright=.55+Math.sin(cx*.4)*.25;
+      gr.addColorStop(0,`rgba(${r},${g},${bv},0)`);
+      gr.addColorStop(.3,`rgba(${r},${g},${bv},${bright*.6})`);
+      gr.addColorStop(.5,`rgba(${r},${g},${bv},${bright})`);
+      gr.addColorStop(.7,`rgba(${r},${g},${bv},${bright*.5})`);
+      gr.addColorStop(1,`rgba(${r},${g},${bv},0)`);
+      ctx.fillStyle=gr;
+      ctx.beginPath();
+      ctx.moveTo(points[0].x,points[0].y-b.width);
+      points.forEach(p=>ctx.lineTo(p.x,p.y-b.width));
+      for(let i=points.length-1;i>=0;i--)ctx.lineTo(points[i].x,points[i].y+b.width);
+      ctx.closePath();ctx.fill();
+      // bright edge line
+      ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+      points.forEach(p=>ctx.lineTo(p.x,p.y));
+      ctx.strokeStyle=`rgba(${r},${g},${bv},${bright*.8})`;
+      ctx.lineWidth=1.5;ctx.stroke();
+    });
+    // scanline shimmer
+    for(let y=0;y<H;y+=3){
+      ctx.fillStyle=`rgba(255,255,255,${Math.random()*.005})`;
+      ctx.fillRect(0,y,W,1);
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// ══════════════════════════════════════════
+// 2C — Vortex Swirl
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c2c'),ct=document.getElementById('p2c');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const CX=W/2,CY=H/2;
+  const ARMS=5;
+  function draw(ts){
+    ctx.fillStyle='rgba(3,8,16,.12)';ctx.fillRect(0,0,W,H);
+    for(let arm=0;arm<ARMS;arm++){
+      const armAngle=(arm/ARMS)*Math.PI*2;
+      for(let r=30;r<Math.max(W,H)*.7;r+=4){
+        const angle=armAngle+r*.025+ts*.0004;
+        const x=CX+Math.cos(angle)*r;
+        const y=CY+Math.sin(angle)*r;
+        if(x<0||x>W||y<0||y>H)continue;
+        const hue=(arm*72+ts*.02+r*.4)%360;
+        const bright=.6-r/Math.max(W,H);
+        const size=Math.max(.3,2-r/120);
+        ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);
+        ctx.fillStyle=`hsla(${hue},80%,60%,${Math.max(0,bright)})`;ctx.fill();
+      }
+    }
+    // center glow
+    const g=ctx.createRadialGradient(CX,CY,0,CX,CY,80);
+    g.addColorStop(0,'rgba(0,230,255,.35)');g.addColorStop(1,'rgba(0,230,255,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,80,0,Math.PI*2);ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// ══════════════════════════════════════════
+// 2D — Bioluminescent Ocean
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c2d'),ct=document.getElementById('p2d');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d'),m=mouse(ct);
+  const W=cv.width,H=cv.height;
+  const sparks=Array.from({length:60},()=>({
+    x:Math.random()*W,y:H+Math.random()*50,
+    vx:(Math.random()-.5)*.4,vy:-(Math.random()*.6+.3),
+    r:Math.random()*1.5+.4,alpha:Math.random(),
+    ci:Math.floor(Math.random()*3)
+  }));
+  const SCOLS=['0,255,180','0,200,255','50,255,220'];
+  function draw(ts){
+    ctx.fillStyle='rgba(2,6,16,.18)';ctx.fillRect(0,0,W,H);
+    // ocean waves
+    for(let layer=0;layer<3;layer++){
+      const sp=(layer+1)*.0003,amp=20+layer*15,freq=.006-layer*.001;
+      const oy=H*(.5+layer*.12);
+      ctx.beginPath();
+      for(let x=0;x<=W;x+=6){
+        const y=oy+Math.sin(x*freq+ts*sp)*amp+Math.sin(x*freq*2.3+ts*sp*1.5)*amp*.3;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+      const br=[.15,.1,.08];
+      ctx.fillStyle=`rgba(0,180,255,${br[layer]})`;ctx.fill();
+      // wave glow edge
+      ctx.beginPath();
+      for(let x=0;x<=W;x+=6){
+        const y=oy+Math.sin(x*freq+ts*sp)*amp+Math.sin(x*freq*2.3+ts*sp*1.5)*amp*.3;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=`rgba(0,230,255,${.3-layer*.08})`;ctx.lineWidth=1.5;ctx.stroke();
+    }
+    // rising sparks
+    sparks.forEach(s=>{
+      s.x+=s.vx;s.y+=s.vy;
+      s.alpha-=.004;
+      if(s.alpha<=0||s.y<0){
+        s.x=Math.random()*W;s.y=H+10;
+        s.vy=-(Math.random()*.6+.3);s.alpha=.8;
+      }
+      const c=SCOLS[s.ci];
+      const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*4);
+      g.addColorStop(0,`rgba(${c},${s.alpha})`);g.addColorStop(1,`rgba(${c},0)`);
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r*4,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${c},${s.alpha})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// ══════════════════════════════════════════
+// 3A — Sine Waves + Ripple
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c3a'),ct=document.getElementById('p3a');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d'),m=mouse(ct);
+  const W=cv.width,H=cv.height;
+  const ripples=[];
+  ct.addEventListener('click',e=>{const r=ct.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:0});});
+  let t=0;
+  function draw(){
+    ctx.fillStyle='#050d1a';ctx.fillRect(0,0,W,H);
+    const sp=28;
+    const cols=Math.ceil(W/sp)+1,rows=Math.ceil(H/sp)+1;
+    for(let i=0;i<cols;i++){
+      for(let j=0;j<rows;j++){
+        const bx=i*sp,by=j*sp;
+        let wave=Math.sin(i*.4+t)*Math.cos(j*.4+t*.7)*3;
+        ripples.forEach(rp=>{
+          const dx=bx-rp.x,dy=by-rp.y,d=Math.sqrt(dx*dx+dy*dy);
+          wave+=Math.sin(d*.12-rp.t*.18)*Math.exp(-rp.t*.015)*5;
+        });
+        const br=.25+Math.abs(wave)*.12,sc=.8+Math.abs(wave)*.15;
+        ctx.beginPath();ctx.arc(bx+wave*.3,by+wave*.3,Math.max(.5,sc*1.5),0,Math.PI*2);
+        ctx.fillStyle=`rgba(0,230,255,${Math.min(1,br)})`;ctx.fill();
+      }
+    }
+    const gx=ctx.createLinearGradient(0,H*.6,0,H);
+    gx.addColorStop(0,'transparent');gx.addColorStop(1,'#050d1a');
+    ctx.fillStyle=gx;ctx.fillRect(0,0,W,H);
+    t+=.018;ripples.forEach(r=>r.t++);
+    while(ripples.length&&ripples[0].t>120)ripples.shift();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════
+// 3B — Matrix Code Rain
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c3b'),ct=document.getElementById('p3b');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const CHARS='01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン∑≈∫∂∇→←↑↓◇△□';
+  const fs=13,cols=Math.floor(W/fs);
+  const drops=Array.from({length:cols},()=>Math.random()*H/fs|0);
+  const speeds=Array.from({length:cols},()=>Math.random()*.5+.3);
+  function draw(){
+    ctx.fillStyle='rgba(2,6,12,.06)';ctx.fillRect(0,0,W,H);
+    for(let i=0;i<cols;i++){
+      drops[i]+=speeds[i];
+      if(drops[i]*fs>H&&Math.random()>.975)drops[i]=0;
+      const ch=CHARS[Math.floor(Math.random()*CHARS.length)];
+      const y=Math.floor(drops[i])*fs;
+      // leading char bright
+      ctx.fillStyle='rgba(200,255,230,.95)';
+      ctx.font=`bold ${fs}px monospace`;
+      ctx.fillText(ch,i*fs,y);
+      // trail
+      ctx.fillStyle=`rgba(0,200,80,.75)`;
+      ctx.font=`${fs}px monospace`;
+      if(y-fs>0)ctx.fillText(CHARS[Math.floor(Math.random()*CHARS.length)],i*fs,y-fs);
+      if(y-fs*2>0){ctx.fillStyle='rgba(0,160,60,.35)';ctx.fillText(CHARS[Math.floor(Math.random()*CHARS.length)],i*fs,y-fs*2);}
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════
+// 3C — Perlin Flow Field
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c3c'),ct=document.getElementById('p3c');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  // simple value noise
+  function noise(x,y,t){
+    return Math.sin(x*.02+t*.5)*Math.cos(y*.02+t*.3)+
+           Math.sin(x*.05+y*.03+t*.2)*.5+
+           Math.cos(x*.01-y*.04+t*.7)*.3;
+  }
+  const pts=Array.from({length:900},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:0,vy:0,hue:180+Math.random()*60,alpha:.5+Math.random()*.4
+  }));
+  let t=0;
+  function draw(){
+    ctx.fillStyle='rgba(4,8,20,.04)';ctx.fillRect(0,0,W,H);
+    pts.forEach(p=>{
+      const angle=noise(p.x,p.y,t)*Math.PI*2;
+      p.vx=Math.cos(angle)*1.2;p.vy=Math.sin(angle)*1.2;
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W||p.y<0||p.y>H){p.x=Math.random()*W;p.y=Math.random()*H;}
+      ctx.beginPath();ctx.arc(p.x,p.y,.8,0,Math.PI*2);
+      ctx.fillStyle=`hsla(${p.hue},80%,65%,${p.alpha})`;ctx.fill();
+    });
+    t+=.003;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════
+// 3D — Radar Pulse + Hex Grid
+// ══════════════════════════════════════════
+(function(){
+  const cv=document.getElementById('c3d'),ct=document.getElementById('p3d');
+  fit(cv,ct);
+  const ctx=cv.getContext('2d'),m=mouse(ct);
+  const W=cv.width,H=cv.height;
+  const pulses=[];
+  ct.addEventListener('mousemove',e=>{
+    if(Math.random()<.008){const r=ct.getBoundingClientRect();pulses.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,max:180});}
+  });
+  pulses.push({x:W/2,y:H/2,r:0,max:Math.max(W,H)});
+  function hexGrid(){
+    const S=24;
+    const rows=Math.ceil(H/(S*1.5))+2,cols=Math.ceil(W/(S*Math.sqrt(3)))+2;
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        const cx=c*S*Math.sqrt(3)+(r%2)*S*Math.sqrt(3)/2;
+        const cy=r*S*1.5;
+        ctx.beginPath();
+        for(let k=0;k<6;k++){
+          const a=Math.PI/3*k-Math.PI/6;
+          const kx=cx+S*.88*Math.cos(a),ky=cy+S*.88*Math.sin(a);
+          k===0?ctx.moveTo(kx,ky):ctx.lineTo(kx,ky);
+        }
+        ctx.closePath();
+        // proximity to pulses
+        let glow=0;
+        pulses.forEach(p=>{
+          const dx=cx-p.x,dy=cy-p.y,d=Math.sqrt(dx*dx+dy*dy);
+          const wave=Math.sin((d-p.r)*.08)*Math.exp(-Math.abs(d-p.r)*.015);
+          if(wave>0)glow+=wave*p.r/p.max;
+        });
+        ctx.strokeStyle=`rgba(0,230,255,${Math.min(.6,.04+glow*.5)})`;
+        ctx.lineWidth=.8;ctx.stroke();
+        if(glow>.3){ctx.fillStyle=`rgba(0,230,255,${glow*.08})`;ctx.fill();}
+      }
+    }
+  }
+  function draw(){
+    ctx.fillStyle='rgba(3,6,18,.25)';ctx.fillRect(0,0,W,H);
+    hexGrid();
+    for(let i=pulses.length-1;i>=0;i--){
+      const p=pulses[i];
+      p.r+=2;
+      const alpha=1-p.r/p.max;
+      if(alpha<=0){if(i>0){pulses.splice(i,1);}else{p.r=0;}continue;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(0,230,255,${alpha*.6})`;ctx.lineWidth=1.5;ctx.stroke();
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*.9,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(0,230,255,${alpha*.2})`;ctx.lineWidth=4;ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+
+// ══════════════════════════════════════════
+// THREE.JS — load once, init 4 scenes
+// ══════════════════════════════════════════
+(function(){
+  const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
+  s.onload=initAll3D;
+  document.head.appendChild(s);
+
+  function initAll3D(){
+
+    // ── 4A: Wireframe Solids ──
+    (function(){
+      const ct=document.getElementById('p4a');
+      const W=ct.offsetWidth,H=ct.offsetHeight;
+      const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c4a'),alpha:true,antialias:true});
+      renderer.setSize(W,H);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,W/H,.1,100);
+      camera.position.z=5;
+      const AC=new THREE.Color('#00e6ff');
+      const meshes=[];
+      [[new THREE.IcosahedronGeometry(.7,0),[-2.2,1,-1]],[new THREE.OctahedronGeometry(.6,0),[2,-.8,-1.5]],
+       [new THREE.TetrahedronGeometry(.55,0),[-1.5,-1.2,-.5]],[new THREE.IcosahedronGeometry(.45,0),[2.5,1.4,-2]],
+       [new THREE.OctahedronGeometry(.4,0),[-2.8,-.2,-2]],[new THREE.TetrahedronGeometry(.5,0),[.8,1.8,-1.5]],
+       [new THREE.IcosahedronGeometry(.35,0),[1.5,-1.8,-1]]
+      ].forEach(([g,pos])=>{
+        const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:AC,wireframe:true,transparent:true,opacity:.25+Math.random()*.2}));
+        m.position.set(...pos);m.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);
+        m.userData={rx:(Math.random()-.5)*.007,ry:(Math.random()-.5)*.009,rz:(Math.random()-.5)*.006,oy:pos[1],fa:Math.random()*Math.PI*2,fs:.0004+Math.random()*.0004};
+        scene.add(m);meshes.push(m);
+      });
+      const pGeo=new THREE.BufferGeometry();
+      const pp=new Float32Array(200*3);for(let i=0;i<pp.length;i+=3){pp[i]=(Math.random()-.5)*14;pp[i+1]=(Math.random()-.5)*9;pp[i+2]=(Math.random()-.5)*6-2;}
+      pGeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
+      scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:AC,size:.025,transparent:true,opacity:.5})));
+      const bg=new THREE.Mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshBasicMaterial({color:0x050d1a}));
+      bg.position.z=-4;scene.add(bg);
+      let mx=0,my=0;
+      ct.addEventListener('mousemove',e=>{const r=ct.getBoundingClientRect();mx=((e.clientX-r.left)/W-.5)*2;my=-((e.clientY-r.top)/H-.5)*2;});
+      let t=0;
+      (function a(){requestAnimationFrame(a);t+=.012;
+        meshes.forEach(m=>{m.rotation.x+=m.userData.rx;m.rotation.y+=m.userData.ry;m.rotation.z+=m.userData.rz;
+          m.position.y=m.userData.oy+Math.sin(t*m.userData.fs*80+m.userData.fa)*.2;});
+        camera.position.x+=(mx*.4-camera.position.x)*.04;
+        camera.position.y+=(my*.25-camera.position.y)*.04;camera.lookAt(scene.position);
+        renderer.render(scene,camera);
+      })();
+    })();
+
+    // ── 4B: DNA Double Helix ──
+    (function(){
+      const ct=document.getElementById('p4b');
+      const W=ct.offsetWidth,H=ct.offsetHeight;
+      const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c4b'),alpha:true,antialias:true});
+      renderer.setSize(W,H);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,W/H,.1,100);
+      camera.position.set(0,0,7);
+      const bg=new THREE.Mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshBasicMaterial({color:0x020811}));
+      bg.position.z=-5;scene.add(bg);
+      const GROUP=new THREE.Group();scene.add(GROUP);
+      const N=40,HEIGHT=6,RADIUS=.9;
+      const COL_A=new THREE.Color('#00e6ff'),COL_B=new THREE.Color('#a855f7');
+      const sphereGeo=new THREE.SphereGeometry(.1,8,8);
+      for(let i=0;i<N;i++){
+        const t=i/N;
+        const angle=t*Math.PI*6;
+        const y=(t-.5)*HEIGHT;
+        // strand A
+        const mA=new THREE.Mesh(sphereGeo,new THREE.MeshBasicMaterial({color:COL_A}));
+        mA.position.set(Math.cos(angle)*RADIUS,y,Math.sin(angle)*RADIUS);
+        GROUP.add(mA);
+        // strand B (opposite)
+        const mB=new THREE.Mesh(sphereGeo,new THREE.MeshBasicMaterial({color:COL_B}));
+        mB.position.set(Math.cos(angle+Math.PI)*RADIUS,y,Math.sin(angle+Math.PI)*RADIUS);
+        GROUP.add(mB);
+        // bridge every 4
+        if(i%4===0){
+          const pts=[mA.position.clone(),mB.position.clone()];
+          const lg=new THREE.BufferGeometry().setFromPoints(pts);
+          GROUP.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.3})));
+        }
+      }
+      // glow points
+      const pGeo=new THREE.BufferGeometry();
+      const pp=new Float32Array(120*3);for(let i=0;i<pp.length;i+=3){pp[i]=(Math.random()-.5)*10;pp[i+1]=(Math.random()-.5)*8;pp[i+2]=(Math.random()-.5)*4-3;}
+      pGeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
+      scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:COL_A,size:.02,transparent:true,opacity:.4})));
+      let mx=0,my=0;
+      ct.addEventListener('mousemove',e=>{const r=ct.getBoundingClientRect();mx=((e.clientX-r.left)/W-.5)*2;my=-((e.clientY-r.top)/H-.5)*2;});
+      (function a(){requestAnimationFrame(a);
+        GROUP.rotation.y+=.006;
+        camera.position.x+=(mx*.8-camera.position.x)*.04;
+        camera.position.y+=(my*.5-camera.position.y)*.04;camera.lookAt(scene.position);
+        renderer.render(scene,camera);
+      })();
+    })();
+
+    // ── 4C: Galaxy Spiral ──
+    (function(){
+      const ct=document.getElementById('p4c');
+      const W=ct.offsetWidth,H=ct.offsetHeight;
+      const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c4c'),alpha:true,antialias:true});
+      renderer.setSize(W,H);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,W/H,.1,200);
+      camera.position.set(0,4,8);camera.lookAt(0,0,0);
+      const bg=new THREE.Mesh(new THREE.PlaneGeometry(30,20),new THREE.MeshBasicMaterial({color:0x010408}));
+      bg.position.z=-8;scene.add(bg);
+      const ARMS=3,PER_ARM=600,SPREAD=.35;
+      const positions=[],colors=[];
+      const COL_A=new THREE.Color('#00e6ff'),COL_B=new THREE.Color('#7c3aed'),COL_C=new THREE.Color('#ffffff');
+      for(let arm=0;arm<ARMS;arm++){
+        for(let i=0;i<PER_ARM;i++){
+          const t=i/PER_ARM,r=t*4+.3;
+          const angle=(arm/ARMS)*Math.PI*2+t*Math.PI*4+(Math.random()-.5)*SPREAD;
+          const x=Math.cos(angle)*r+(Math.random()-.5)*SPREAD,z=Math.sin(angle)*r+(Math.random()-.5)*SPREAD;
+          const y=(Math.random()-.5)*.3*t;
+          positions.push(x,y,z);
+          const c=t<.5?COL_A.clone().lerp(COL_B,t*2):COL_B.clone().lerp(COL_C,(t-.5)*2);
+          colors.push(c.r,c.g,c.b);
+        }
+      }
+      // core stars
+      for(let i=0;i<200;i++){
+        const r=Math.random()*.5;const a=Math.random()*Math.PI*2;
+        positions.push(Math.cos(a)*r,(Math.random()-.5)*.15,Math.sin(a)*r);colors.push(1,1,1);
+      }
+      const geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+      const mat=new THREE.PointsMaterial({size:.04,vertexColors:true,transparent:true,opacity:.85});
+      const galaxy=new THREE.Points(geo,mat);scene.add(galaxy);
+      let mx=0;
+      ct.addEventListener('mousemove',e=>{const r=ct.getBoundingClientRect();mx=((e.clientX-r.left)/W-.5)*2;});
+      (function a(){requestAnimationFrame(a);
+        galaxy.rotation.y+=.003;
+        camera.position.x+=(mx*.6-camera.position.x)*.03;camera.lookAt(0,0,0);
+        renderer.render(scene,camera);
+      })();
+    })();
+
+    // ── 4D: Cyber Grid Terrain ──
+    (function(){
+      const ct=document.getElementById('p4d');
+      const W=ct.offsetWidth,H=ct.offsetHeight;
+      const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c4d'),alpha:true,antialias:true});
+      renderer.setSize(W,H);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,W/H,.1,100);
+      camera.position.set(0,2.5,4.5);camera.lookAt(0,0,0);
+      const bg=new THREE.Mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshBasicMaterial({color:0x020610}));
+      bg.position.z=-5;scene.add(bg);
+      const SEGS=40,SIZE=8;
+      const geo=new THREE.PlaneGeometry(SIZE,SIZE,SEGS,SEGS);
+      geo.rotateX(-Math.PI/2);
+      const mat=new THREE.MeshBasicMaterial({color:0x00e6ff,wireframe:true,transparent:true,opacity:.35});
+      const mesh=new THREE.Mesh(geo,mat);scene.add(mesh);
+      // glow line down center
+      const lpts=[new THREE.Vector3(-SIZE/2,0,0),new THREE.Vector3(SIZE/2,0,0)];
+      scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(lpts),new THREE.LineBasicMaterial({color:0x00e6ff,transparent:true,opacity:.8})));
+      // particles above
+      const pGeo=new THREE.BufferGeometry();
+      const pp=new Float32Array(100*3);for(let i=0;i<pp.length;i+=3){pp[i]=(Math.random()-.5)*SIZE;pp[i+1]=Math.random()*2;pp[i+2]=(Math.random()-.5)*SIZE;}
+      pGeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
+      scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x00e6ff,size:.04,transparent:true,opacity:.6})));
+      const posArr=geo.attributes.position.array;
+      const origY=new Float32Array(posArr.length/3);
+      for(let i=0;i<posArr.length/3;i++)origY[i]=posArr[i*3+1];
+      let t=0;
+      (function a(){requestAnimationFrame(a);t+=.015;
+        for(let i=0;i<posArr.length/3;i++){
+          const x=posArr[i*3],z=posArr[i*3+2];
+          posArr[i*3+1]=origY[i]+Math.sin(x*.8+t)*Math.cos(z*.8+t*.5)*.4+Math.sin(Math.sqrt(x*x+z*z)*.6-t)*.3;
+        }
+        geo.attributes.position.needsUpdate=true;
+        renderer.render(scene,camera);
+      })();
+    })();
+  }
+})();
+</script>
+</body>
+</html>

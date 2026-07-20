@@ -1,0 +1,96 @@
+---
+import { getLangFromUrl, useTranslations } from '@/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="contact" data-contact>
+  <div class="container contact-inner">
+    <h2 data-section-title>{t('contact.title')}</h2>
+    <p class="contact-copy">{t('contact.copy')}</p>
+    <div class="contact-actions">
+      <a class="contact-cta" href="mailto:eramweb.dev@gmail.com">
+        {t('contact.cta')}
+        <span aria-hidden="true">→</span>
+      </a>
+      <ul class="contact-links" role="list">
+        <li><a href="https://github.com/eramdev" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/eramdev/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The drenched moment: the closing band IS gold. */
+  .contact {
+    background: var(--gold);
+    color: var(--on-gold);
+    padding-block: clamp(5rem, 12vh, 8rem);
+  }
+
+  .contact h2 {
+    color: var(--on-gold);
+  }
+
+  .contact-copy {
+    margin-top: var(--space-lg);
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    color: var(--on-gold);
+    max-width: 42ch;
+    font-weight: 500;
+  }
+
+  .contact-actions {
+    margin-top: var(--space-2xl);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .contact-cta:hover {
+    transform: translateY(-3px);
+  }
+  .contact-cta span {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .contact-cta:hover span {
+    transform: translateX(4px);
+  }
+  .contact-cta:focus-visible {
+    outline-color: var(--on-gold);
+  }
+
+  .contact-links {
+    display: flex;
+    gap: var(--space-lg);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .contact-links a {
+    color: var(--on-gold);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .contact-links a:focus-visible {
+    outline-color: var(--on-gold);
+  }
+</style>

@@ -1,0 +1,966 @@
+[
+  {
+    "title": "Frontend",
+    "items": [
+      {
+        "title": "JavaScript",
+        "icon": "logos:javascript",
+        "color": "#F7DF1E",
+        "proficiency": "expert",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "description": "The language of the web. Expert-level knowledge of ES6+ features, async/await patterns, closures, the event loop, and DOM APIs. Every project starts here.",
+        "tags": [
+          "ES6+",
+          "Async/Await",
+          "DOM",
+          "Event Loop"
+        ],
+        "description_es": "El lenguaje de la web. Conocimiento experto de ES6+, patrones async/await, closures, el event loop y las APIs del DOM. Todo proyecto empieza aquí."
+      },
+      {
+        "title": "TypeScript",
+        "icon": "logos:typescript",
+        "color": "#3178C6",
+        "proficiency": "expert",
+        "url": "https://www.typescriptlang.org",
+        "description": "JavaScript with type safety. Used daily at TradeStation and SweetRush to build scalable, maintainable codebases with full IDE support and strict typing.",
+        "tags": [
+          "Types",
+          "Generics",
+          "Interfaces",
+          "Decorators"
+        ],
+        "description_es": "JavaScript con tipado seguro. Uso diario en TradeStation y SweetRush para construir bases de código escalables y mantenibles, con tipado estricto y soporte completo del IDE."
+      },
+      {
+        "title": "React",
+        "icon": "logos:react",
+        "color": "#61DAFB",
+        "proficiency": "expert",
+        "url": "https://react.dev",
+        "description": "Primary UI framework. Deep expertise in hooks, context, performance patterns, and component architecture across multiple production applications.",
+        "tags": [
+          "Hooks",
+          "Context",
+          "JSX",
+          "Performance"
+        ],
+        "description_es": "Framework de UI principal. Dominio profundo de hooks, context, patrones de rendimiento y arquitectura de componentes en múltiples aplicaciones en producción."
+      },
+      {
+        "title": "Vue.js",
+        "icon": "logos:vue",
+        "color": "#4FC08D",
+        "proficiency": "advanced",
+        "url": "https://vuejs.org",
+        "description": "Component-based framework with an elegant reactive system. Used in production projects with Vuex state management and Vue Router for SPA navigation.",
+        "tags": [
+          "Composition API",
+          "Vuex",
+          "Vue Router",
+          "SFCs"
+        ],
+        "description_es": "Framework de componentes con un elegante sistema reactivo. Usado en producción con Vuex para el manejo de estado y Vue Router para navegación SPA."
+      },
+      {
+        "title": "Next.js",
+        "icon": "logos:nextjs-icon",
+        "color": "#D0D0D0",
+        "proficiency": "advanced",
+        "url": "https://nextjs.org",
+        "description": "Full-stack React framework. Used at TradeStation and SweetRush for server-side rendering, static generation, and API routes in production apps.",
+        "tags": [
+          "SSR",
+          "SSG",
+          "App Router",
+          "API Routes"
+        ],
+        "description_es": "Framework full-stack de React. Usado en TradeStation y SweetRush para server-side rendering, generación estática y API routes en apps en producción."
+      },
+      {
+        "title": "Astro",
+        "icon": "logos:astro",
+        "color": "#FF5D01",
+        "proficiency": "intermediate",
+        "url": "https://astro.build",
+        "description": "Islands architecture framework for content-driven sites. Used to build this very portfolio, leveraging View Transitions for smooth SPA-like navigation.",
+        "tags": [
+          "Islands",
+          "View Transitions",
+          "SSG",
+          "MPA"
+        ],
+        "description_es": "Framework de arquitectura de islas para sitios de contenido. Con él está construido este portafolio, aprovechando View Transitions para una navegación fluida."
+      },
+      {
+        "title": "HTML",
+        "icon": "logos:html-5",
+        "color": "#E34F26",
+        "proficiency": "expert",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        "description": "The backbone of every web experience. Expert command of semantic HTML5, ARIA roles, structured data, and accessibility best practices.",
+        "tags": [
+          "Semantic",
+          "Accessibility",
+          "SEO",
+          "Web Standards"
+        ],
+        "description_es": "La columna vertebral de toda experiencia web. Dominio experto de HTML5 semántico, roles ARIA, datos estructurados y buenas prácticas de accesibilidad."
+      },
+      {
+        "title": "CSS",
+        "icon": "logos:css-3",
+        "color": "#1572B6",
+        "proficiency": "expert",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+        "description": "Mastery of modern CSS: custom properties, grid, flexbox, animations, and responsive design. No framework required to ship great styles.",
+        "tags": [
+          "Grid",
+          "Flexbox",
+          "Custom Properties",
+          "Animations"
+        ],
+        "description_es": "Dominio del CSS moderno: custom properties, grid, flexbox, animaciones y diseño responsivo. No hace falta un framework para entregar buenos estilos."
+      },
+      {
+        "title": "GSAP",
+        "icon": "logos:greensock",
+        "color": "#88CE02",
+        "proficiency": "advanced",
+        "url": "https://gsap.com",
+        "description": "The gold standard of web animation. Used at Hangar on client campaign sites, and powering the scroll and reveal animations of this portfolio.",
+        "tags": [
+          "Timelines",
+          "ScrollTrigger",
+          "Tweens",
+          "Morphing"
+        ],
+        "description_es": "El estándar de oro de la animación web. Usado en Hangar en sitios de campaña de clientes, y detrás de las animaciones de scroll y reveal de este portafolio."
+      },
+      {
+        "title": "Adapt Learning",
+        "icon": "adapt",
+        "color": "#8BC34A",
+        "proficiency": "advanced",
+        "url": "https://www.adaptlearning.org",
+        "description": "Open-source responsive e-learning framework. Core tool during 4+ years at SweetRush building HTML5 courses with custom components, themes, and extensions.",
+        "tags": [
+          "E-learning",
+          "SCORM",
+          "Components",
+          "Theming"
+        ],
+        "description_es": "Framework open-source de e-learning responsivo. Herramienta central por más de 4 años en SweetRush creando cursos HTML5 con componentes, temas y extensiones a medida."
+      },
+      {
+        "title": "jQuery",
+        "icon": "logos:jquery",
+        "color": "#0769AD",
+        "proficiency": "advanced",
+        "url": "https://jquery.com",
+        "description": "The library that defined an era of the web. Used extensively at Hangar and SweetRush for DOM manipulation, animations, and plugins on client sites.",
+        "tags": [
+          "DOM",
+          "Ajax",
+          "Plugins",
+          "Animations"
+        ],
+        "description_es": "La librería que definió una era de la web. Usada extensamente en Hangar y SweetRush para manipulación del DOM, animaciones y plugins en sitios de clientes.",
+        "legacy": true
+      },
+      {
+        "title": "Bootstrap",
+        "icon": "logos:bootstrap",
+        "color": "#7952B3",
+        "proficiency": "advanced",
+        "url": "https://getbootstrap.com",
+        "description": "Classic CSS framework for rapid UI development. Solid experience building responsive layouts and customizing the component library for client projects.",
+        "tags": [
+          "Grid System",
+          "Components",
+          "Utilities",
+          "Responsive"
+        ],
+        "description_es": "Framework CSS clásico para desarrollo rápido de UI. Experiencia sólida construyendo layouts responsivos y personalizando componentes para proyectos de clientes.",
+        "legacy": true
+      },
+      {
+        "title": "Tailwind CSS",
+        "icon": "logos:tailwindcss",
+        "color": "#06B6D4",
+        "proficiency": "expert",
+        "url": "https://tailwindcss.com",
+        "description": "Utility-first CSS framework that accelerates design system implementation. Used at TradeStation and in recent personal projects, including this portfolio.",
+        "tags": [
+          "Utility Classes",
+          "JIT",
+          "Design System",
+          "Responsive"
+        ],
+        "description_es": "Framework CSS utility-first que acelera la implementación de sistemas de diseño. Usado en TradeStation y en proyectos personales recientes, incluido este portafolio."
+      },
+      {
+        "title": "Material-UI",
+        "icon": "logos:material-ui",
+        "color": "#007FFF",
+        "proficiency": "intermediate",
+        "url": "https://mui.com",
+        "description": "Google's Material Design component library for React. Experience building data-rich interfaces and customizing the theme system for brand alignment.",
+        "tags": [
+          "Components",
+          "Theming",
+          "MUI v5",
+          "React"
+        ],
+        "description_es": "Librería de componentes Material Design para React. Experiencia construyendo interfaces ricas en datos y personalizando el sistema de temas para cada marca."
+      },
+      {
+        "title": "Styled-Components",
+        "icon": "styled-components",
+        "color": "#DB7093",
+        "proficiency": "advanced",
+        "url": "https://styled-components.com",
+        "description": "CSS-in-JS solution for component-scoped styling. Used at TradeStation to maintain a large design system with dynamic theming and props-driven styles.",
+        "tags": [
+          "CSS-in-JS",
+          "Theming",
+          "Dynamic Styles",
+          "React"
+        ],
+        "description_es": "CSS-in-JS con estilos a nivel de componente. Usado en TradeStation para mantener un design system grande con temas dinámicos y estilos por props."
+      },
+      {
+        "title": "SASS",
+        "icon": "logos:sass",
+        "color": "#CC6699",
+        "proficiency": "expert",
+        "url": "https://sass-lang.com",
+        "description": "CSS preprocessor that brings variables, mixins, nesting, and functions. Workhorse of styling at Hangar on dozens of client websites.",
+        "tags": [
+          "Mixins",
+          "Variables",
+          "Nesting",
+          "Functions"
+        ],
+        "description_es": "Preprocesador CSS con variables, mixins, anidamiento y funciones. Caballo de batalla del estilado en Hangar en decenas de sitios de clientes."
+      },
+      {
+        "title": "Less",
+        "icon": "logos:less",
+        "color": "#1D365D",
+        "proficiency": "intermediate",
+        "url": "https://lesscss.org",
+        "description": "CSS preprocessor from the pre-SASS-consolidation era. Used at SweetRush maintaining and extending Less codebases on legacy client projects.",
+        "tags": [
+          "Preprocessor",
+          "Variables",
+          "Nesting",
+          "Legacy"
+        ],
+        "description_es": "Preprocesador CSS de la era previa a la consolidación de SASS. Usado en SweetRush manteniendo y extendiendo bases de código Less en proyectos legacy de clientes.",
+        "legacy": true
+      },
+      {
+        "title": "WCAG",
+        "icon": "logos:w3c",
+        "color": "#005A9C",
+        "proficiency": "advanced",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+        "description": "Web Content Accessibility Guidelines applied at WCAG 2.1 AA level throughout SweetRush projects, including screen reader support and keyboard navigation.",
+        "tags": [
+          "A11y",
+          "ARIA",
+          "Keyboard Nav",
+          "Screen Readers"
+        ],
+        "description_es": "Pautas de accesibilidad web aplicadas a nivel WCAG 2.1 AA en los proyectos de SweetRush, incluyendo soporte de lectores de pantalla y navegación por teclado."
+      },
+      {
+        "title": "Redux",
+        "icon": "logos:redux",
+        "color": "#764ABC",
+        "proficiency": "advanced",
+        "url": "https://redux.js.org",
+        "description": "Predictable state container for React. Used with Redux Toolkit to manage complex application state across multiple enterprise-grade projects.",
+        "tags": [
+          "State Management",
+          "RTK",
+          "Thunks",
+          "Selectors"
+        ],
+        "description_es": "Contenedor de estado predecible para React. Usado con Redux Toolkit para manejar estado complejo en múltiples proyectos de nivel empresarial."
+      }
+    ]
+  },
+  {
+    "title": "Backend",
+    "items": [
+      {
+        "title": "Go",
+        "icon": "logos:go",
+        "color": "#00ADD8",
+        "proficiency": "intermediate",
+        "url": "https://go.dev",
+        "description": "Statically typed, compiled language built for performance and concurrency. Currently using Go at TradeStation for high-throughput financial backend services.",
+        "tags": [
+          "Goroutines",
+          "Channels",
+          "REST APIs",
+          "Concurrency"
+        ],
+        "description_es": "Lenguaje compilado y tipado, hecho para rendimiento y concurrencia. Lo uso actualmente en TradeStation en servicios backend financieros de alto rendimiento."
+      },
+      {
+        "title": "Java",
+        "icon": "logos:java",
+        "color": "#007396",
+        "proficiency": "intermediate",
+        "url": "https://www.java.com",
+        "description": "Object-oriented language taught for four years at Universidad Castro Carazo across Programming I-III and Data Structures, grounded in classical OOP patterns.",
+        "tags": [
+          "OOP",
+          "JVM",
+          "Design Patterns",
+          "Teaching"
+        ],
+        "description_es": "Lenguaje orientado a objetos que enseñé durante cuatro años en la Universidad Castro Carazo en Programación I-III y Estructuras de Datos, con patrones OOP clásicos."
+      },
+      {
+        "title": "PHP",
+        "icon": "logos:php",
+        "color": "#777BB4",
+        "proficiency": "advanced",
+        "url": "https://www.php.net",
+        "description": "Server-side scripting language used extensively at Hangar for WordPress themes, custom plugins, and RESTful API integrations.",
+        "tags": [
+          "Server-Side",
+          "WordPress",
+          "OOP PHP",
+          "REST APIs"
+        ],
+        "description_es": "Lenguaje de scripting del lado del servidor usado extensamente en Hangar para temas de WordPress, plugins a medida e integraciones con APIs REST."
+      },
+      {
+        "title": "Laravel",
+        "icon": "logos:laravel",
+        "color": "#FF2D20",
+        "proficiency": "intermediate",
+        "url": "https://laravel.com",
+        "description": "Elegant PHP framework with expressive syntax. Experience building MVC applications, RESTful APIs, and using Eloquent ORM for clean data modeling.",
+        "tags": [
+          "MVC",
+          "Eloquent ORM",
+          "Artisan",
+          "Blade"
+        ],
+        "description_es": "Framework PHP elegante y expresivo. Experiencia construyendo aplicaciones MVC, APIs REST y modelado de datos limpio con Eloquent ORM."
+      },
+      {
+        "title": "WordPress",
+        "icon": "logos:wordpress-icon",
+        "color": "#21759B",
+        "proficiency": "advanced",
+        "url": "https://wordpress.org",
+        "description": "The world's most popular CMS. Built 20+ client sites at Hangar and more at SweetRush, with custom themes, plugins, and performance optimization on Pantheon.",
+        "tags": [
+          "Themes",
+          "Plugins",
+          "WP-CLI",
+          "Gutenberg"
+        ],
+        "description_es": "El CMS más popular del mundo. Más de 20 sitios de clientes en Hangar y varios más en SweetRush, con temas y plugins a medida y optimización en Pantheon."
+      },
+      {
+        "title": "Drupal",
+        "icon": "logos:drupal-icon",
+        "color": "#0678BE",
+        "proficiency": "familiar",
+        "url": "https://www.drupal.org",
+        "description": "Enterprise open-source CMS. Experience at Hangar maintaining and extending client Drupal sites hosted on Pantheon.",
+        "tags": [
+          "CMS",
+          "Modules",
+          "Theming",
+          "Pantheon"
+        ],
+        "description_es": "CMS open-source empresarial. Experiencia en Hangar manteniendo y extendiendo sitios Drupal de clientes alojados en Pantheon.",
+        "legacy": true
+      },
+      {
+        "title": "Python",
+        "icon": "logos:python",
+        "color": "#3776AB",
+        "proficiency": "intermediate",
+        "url": "https://www.python.org",
+        "description": "Versatile scripting language used for data processing, automation tasks, and as the foundation for Django-based web applications.",
+        "tags": [
+          "Scripting",
+          "Data",
+          "Automation",
+          "OOP"
+        ],
+        "description_es": "Lenguaje versátil de scripting usado para procesamiento de datos, tareas de automatización y como base de aplicaciones web con Django."
+      },
+      {
+        "title": "Django",
+        "icon": "logos:django",
+        "color": "#44B78B",
+        "proficiency": "intermediate",
+        "url": "https://www.djangoproject.com",
+        "description": "High-level Python web framework. Experience building RESTful APIs with Django REST Framework and admin-driven content management systems.",
+        "tags": [
+          "DRF",
+          "ORM",
+          "Admin",
+          "Auth"
+        ],
+        "description_es": "Framework web de Python de alto nivel. Experiencia construyendo APIs REST con Django REST Framework y sistemas de contenido basados en el admin."
+      },
+      {
+        "title": "Node.js",
+        "icon": "logos:nodejs-icon",
+        "color": "#339933",
+        "proficiency": "advanced",
+        "url": "https://nodejs.org",
+        "description": "JavaScript runtime for server-side development. Used academically and on select SweetRush projects for build tooling, scripts, and lightweight services.",
+        "tags": [
+          "Express",
+          "REST APIs",
+          "npm",
+          "Microservices"
+        ],
+        "description_es": "Runtime de JavaScript para el servidor. Usado académicamente y en algunos proyectos de SweetRush para tooling de build, scripts y servicios ligeros."
+      },
+      {
+        "title": "C#",
+        "icon": "logos:c-sharp",
+        "color": "#9B4993",
+        "proficiency": "familiar",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+        "description": "Microsoft's statically-typed language. Used at HP for .NET automation tools, and today at TradeStation migrating legacy C# ASP.NET applications to Go and React.",
+        "tags": [
+          "OOP",
+          ".NET",
+          "ASP.NET",
+          "LINQ"
+        ],
+        "description_es": "El lenguaje tipado de Microsoft. Usado en HP para herramientas .NET de automatización, y hoy en TradeStation migrando aplicaciones legacy C# ASP.NET a Go y React."
+      },
+      {
+        "title": "Visual Basic",
+        "icon": "simple-icons:visualbasic",
+        "color": "#512BD4",
+        "proficiency": "intermediate",
+        "url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/",
+        "description": "VB.NET and VBA from the HP years: Excel macro automation and .NET reporting apps that streamlined sales and inventory workflows.",
+        "tags": [
+          "VB.NET",
+          "VBA",
+          "Excel Macros",
+          ".NET"
+        ],
+        "description_es": "VB.NET y VBA de la etapa en HP: automatización con macros de Excel y apps .NET de reportería que agilizaron flujos de ventas e inventario.",
+        "legacy": true
+      },
+      {
+        "title": "REST API",
+        "icon": "logos:rest",
+        "color": "#FF6B35",
+        "proficiency": "advanced",
+        "url": "https://restfulapi.net",
+        "description": "Architectural style for distributed systems. Daily experience consuming and designing RESTful APIs across all companies, including financial data feeds at TradeStation.",
+        "tags": [
+          "HTTP",
+          "JSON",
+          "Authentication",
+          "OpenAPI"
+        ],
+        "description_es": "Estilo arquitectónico para sistemas distribuidos. Experiencia diaria consumiendo y diseñando APIs REST, incluyendo feeds de datos financieros en TradeStation."
+      }
+    ]
+  },
+  {
+    "title": "AI Tools",
+    "items": [
+      {
+        "title": "Cursor",
+        "icon": "simple-icons:cursor",
+        "color": "#FFFFFF",
+        "proficiency": "expert",
+        "url": "https://cursor.com",
+        "description": "AI-native code editor and my daily driver. Used for large-scale refactors, multi-file edits, and pairing through unfamiliar codebases at speed.",
+        "tags": [
+          "AI Editor",
+          "Pair Programming",
+          "Refactoring"
+        ],
+        "description_es": "Editor de código con IA nativa, mi herramienta diaria. Lo uso para refactors grandes, cambios multi-archivo y para moverme rápido en código que no conozco."
+      },
+      {
+        "title": "Claude Code",
+        "icon": "logos:claude",
+        "color": "#D97757",
+        "proficiency": "expert",
+        "url": "https://claude.com/claude-code",
+        "description": "Anthropic's agentic CLI, in daily use for planning, multi-step implementation, debugging, and reviewing my own work before it ships.",
+        "tags": [
+          "Agentic CLI",
+          "Planning",
+          "Code Review"
+        ],
+        "description_es": "CLI agéntica de Anthropic, de uso diario para planificar, implementar en varios pasos, depurar y revisar mi propio trabajo antes de publicarlo."
+      },
+      {
+        "title": "GitHub Copilot",
+        "icon": "logos:github-copilot",
+        "color": "#FFFFFF",
+        "proficiency": "expert",
+        "url": "https://github.com/features/copilot",
+        "description": "In-IDE AI completion and chat, used daily alongside other tools for inline suggestions, quick fixes, and staying in flow without leaving the editor.",
+        "tags": [
+          "Autocomplete",
+          "IDE",
+          "Chat"
+        ],
+        "description_es": "Autocompletado y chat con IA dentro del IDE, de uso diario para sugerencias en línea, arreglos rápidos y mantener el flujo sin salir del editor."
+      },
+      {
+        "title": "ChatGPT",
+        "icon": "logos:openai",
+        "color": "#FFFFFF",
+        "proficiency": "advanced",
+        "url": "https://chatgpt.com",
+        "description": "Go-to for research, debugging rubber-ducking, and drafting, reached for often alongside the coding-specific tools whenever a problem needs a second angle.",
+        "tags": [
+          "Research",
+          "Debugging",
+          "Writing"
+        ],
+        "description_es": "Mi opción para investigar, depurar en voz alta y redactar, la uso seguido junto a las herramientas específicas de código cuando un problema necesita otro ángulo."
+      },
+      {
+        "title": "Gemini",
+        "icon": "logos:google-gemini",
+        "color": "#8E75B2",
+        "proficiency": "intermediate",
+        "url": "https://gemini.google.com",
+        "description": "Google's assistant, used occasionally for research and as a second opinion when cross-checking answers from other models.",
+        "tags": [
+          "Research",
+          "Second Opinion"
+        ],
+        "description_es": "Asistente de Google, de uso ocasional para investigar y como segunda opinión al contrastar respuestas de otros modelos."
+      }
+    ]
+  },
+  {
+    "title": "Databases",
+    "items": [
+      {
+        "title": "MySQL",
+        "icon": "logos:mysql",
+        "color": "#4479A1",
+        "proficiency": "advanced",
+        "url": "https://www.mysql.com",
+        "description": "The world's most popular open-source relational database. Used across many web projects for data modeling, query optimization, and schema migrations.",
+        "tags": [
+          "Relational",
+          "Queries",
+          "Schema Design",
+          "Indexes"
+        ],
+        "description_es": "La base de datos relacional open-source más popular. Usada en muchos proyectos para modelado de datos, optimización de consultas y migraciones de esquema."
+      },
+      {
+        "title": "SQL Server",
+        "icon": "sql-server",
+        "color": "#CC2927",
+        "proficiency": "intermediate",
+        "url": "https://www.microsoft.com/en-us/sql-server",
+        "description": "Microsoft's enterprise relational database. Experience with stored procedures, views, and query optimization in complex enterprise environments.",
+        "tags": [
+          "T-SQL",
+          "Stored Procs",
+          "Enterprise",
+          "SSMS"
+        ],
+        "description_es": "La base de datos relacional empresarial de Microsoft. Experiencia con stored procedures, vistas y optimización de consultas en entornos complejos."
+      },
+      {
+        "title": "PostgreSQL",
+        "icon": "logos:postgresql",
+        "color": "#4169E1",
+        "proficiency": "intermediate",
+        "url": "https://www.postgresql.org",
+        "description": "Powerful open-source object-relational database. Preferred for new projects due to rich features including JSONB, full-text search, and advanced indexing.",
+        "tags": [
+          "JSONB",
+          "Full-Text Search",
+          "Extensions",
+          "ACID"
+        ],
+        "description_es": "Potente base de datos objeto-relacional open-source. Preferida para proyectos nuevos por JSONB, búsqueda full-text e indexación avanzada."
+      }
+    ]
+  },
+  {
+    "title": "Design",
+    "items": [
+      {
+        "title": "Figma",
+        "icon": "logos:figma",
+        "color": "#F24E1E",
+        "proficiency": "advanced",
+        "url": "https://www.figma.com",
+        "description": "The industry-standard design tool. Proficient in design systems, components, auto-layout, and developer handoff. Bridge between design and code.",
+        "tags": [
+          "Components",
+          "Auto-Layout",
+          "Prototyping",
+          "Dev Handoff"
+        ],
+        "description_es": "La herramienta de diseño estándar de la industria. Dominio de design systems, componentes, auto-layout y handoff a desarrollo. Puente entre diseño y código."
+      },
+      {
+        "title": "Sketch",
+        "icon": "logos:sketch",
+        "color": "#F7B500",
+        "proficiency": "intermediate",
+        "url": "https://www.sketch.com",
+        "description": "Vector design tool that was the industry standard before Figma. Experience translating Sketch files into pixel-perfect web implementations.",
+        "tags": [
+          "Vector",
+          "Symbols",
+          "Plugins",
+          "Export"
+        ],
+        "description_es": "Herramienta de diseño vectorial, el estándar antes de Figma. Experiencia traduciendo archivos Sketch a implementaciones web pixel-perfect.",
+        "legacy": true
+      },
+      {
+        "title": "Photoshop",
+        "icon": "logos:adobe-photoshop",
+        "color": "#31A8FF",
+        "proficiency": "intermediate",
+        "url": "https://www.adobe.com/products/photoshop.html",
+        "description": "Adobe's image editor. Used at Hangar and SweetRush to optimize assets, retouch images, and create web-ready graphics for client projects.",
+        "tags": [
+          "Image Editing",
+          "Asset Export",
+          "Compositing",
+          "Web Graphics"
+        ],
+        "description_es": "El editor de imágenes de Adobe. Usado en Hangar y SweetRush para optimizar assets, retocar imágenes y crear gráficos web para proyectos de clientes."
+      },
+      {
+        "title": "Zeplin",
+        "icon": "logos:zeplin",
+        "color": "#FDBD39",
+        "proficiency": "intermediate",
+        "url": "https://zeplin.io",
+        "description": "Design-to-development handoff tool. Used to extract accurate spacing, colors, and assets from design files for pixel-perfect implementations.",
+        "tags": [
+          "Handoff",
+          "Specs",
+          "Assets",
+          "Collaboration"
+        ],
+        "description_es": "Herramienta de handoff diseño-desarrollo. Usada para extraer espaciados, colores y assets precisos para implementaciones pixel-perfect.",
+        "legacy": true
+      }
+    ]
+  },
+  {
+    "title": "Other",
+    "items": [
+      {
+        "title": "Git",
+        "icon": "logos:git-icon",
+        "color": "#F05032",
+        "proficiency": "expert",
+        "url": "https://git-scm.com",
+        "description": "Version control system and daily driver. Expert in branching strategies, rebasing, conflict resolution, and collaborative development workflows.",
+        "tags": [
+          "Version Control",
+          "Branching",
+          "Rebase",
+          "Workflows"
+        ],
+        "description_es": "Sistema de control de versiones y herramienta diaria. Experto en estrategias de branching, rebase, resolución de conflictos y flujos colaborativos."
+      },
+      {
+        "title": "GitHub",
+        "icon": "logos:github-icon",
+        "color": "#8B949E",
+        "proficiency": "expert",
+        "url": "https://github.com",
+        "description": "The home of open-source. Expert in pull requests, code review, GitHub Actions, branch protection rules, and team collaboration workflows.",
+        "tags": [
+          "Pull Requests",
+          "Actions",
+          "Code Review",
+          "Open Source"
+        ],
+        "description_es": "La casa del open-source. Experto en pull requests, code review, GitHub Actions, reglas de protección de ramas y flujos de colaboración en equipo."
+      },
+      {
+        "title": "GitLab",
+        "icon": "logos:gitlab",
+        "color": "#FC6D26",
+        "proficiency": "advanced",
+        "url": "https://gitlab.com",
+        "description": "DevOps platform with integrated CI/CD. Used at multiple companies for merge requests, automated pipelines, and self-hosted repository management.",
+        "tags": [
+          "CI/CD",
+          "Pipelines",
+          "Merge Requests",
+          "DevOps"
+        ],
+        "description_es": "Plataforma DevOps con CI/CD integrado. Usada en varias empresas para merge requests, pipelines automatizados y gestión de repositorios self-hosted."
+      },
+      {
+        "title": "Bitbucket",
+        "icon": "logos:bitbucket",
+        "color": "#2684FF",
+        "proficiency": "intermediate",
+        "url": "https://bitbucket.org",
+        "description": "Atlassian's Git solution, deeply integrated with JIRA. Experience managing repositories and pull requests in enterprise Atlassian-stack environments.",
+        "tags": [
+          "Git",
+          "Atlassian",
+          "JIRA Integration",
+          "Pipelines"
+        ],
+        "description_es": "La solución Git de Atlassian, integrada con JIRA. Experiencia gestionando repositorios y pull requests en entornos empresariales del stack Atlassian."
+      },
+      {
+        "title": "SVN",
+        "icon": "logos:subversion",
+        "color": "#809CC9",
+        "proficiency": "familiar",
+        "url": "https://subversion.apache.org",
+        "description": "Centralized version control system. Used at SweetRush on legacy client projects that had not yet migrated to Git-based workflows.",
+        "tags": [
+          "Version Control",
+          "Centralized",
+          "Legacy",
+          "Commits"
+        ],
+        "description_es": "Sistema de control de versiones centralizado. Usado en SweetRush en proyectos legacy de clientes que aún no migraban a flujos basados en Git.",
+        "legacy": true
+      },
+      {
+        "title": "Docker",
+        "icon": "logos:docker-icon",
+        "color": "#2496ED",
+        "proficiency": "intermediate",
+        "url": "https://www.docker.com",
+        "description": "Containerization platform for consistent, reproducible environments. Experience with Docker Compose for local dev stacks and container-based deployments.",
+        "tags": [
+          "Containers",
+          "Docker Compose",
+          "Images",
+          "DevOps"
+        ],
+        "description_es": "Plataforma de contenedores para entornos consistentes y reproducibles. Experiencia con Docker Compose para stacks locales y despliegues en contenedores."
+      },
+      {
+        "title": "JIRA",
+        "icon": "logos:jira",
+        "color": "#0052CC",
+        "proficiency": "advanced",
+        "url": "https://www.atlassian.com/software/jira",
+        "description": "Industry-standard project management for agile teams. Expert use of sprints, backlog grooming, epic tracking, and custom workflow configuration.",
+        "tags": [
+          "Agile",
+          "Sprints",
+          "Backlog",
+          "Boards"
+        ],
+        "description_es": "Gestión de proyectos estándar para equipos ágiles. Uso experto de sprints, refinamiento de backlog, seguimiento de épicas y flujos de trabajo a medida."
+      },
+      {
+        "title": "Scrum",
+        "icon": "scrum",
+        "color": "#6DB33F",
+        "proficiency": "advanced",
+        "url": "https://www.scrum.org",
+        "description": "Agile framework for iterative development. Active participant in daily standups, sprint planning, backlog refinement, retrospectives, and demos.",
+        "tags": [
+          "Agile",
+          "Sprints",
+          "Standups",
+          "Retrospectives"
+        ],
+        "description_es": "Marco ágil de desarrollo iterativo. Participante activo en dailies, sprint planning, refinamiento de backlog, retrospectivas y demos."
+      },
+      {
+        "title": "Vite",
+        "icon": "logos:vitejs",
+        "color": "#646CFF",
+        "proficiency": "intermediate",
+        "url": "https://vitejs.dev",
+        "description": "Next-generation frontend build tool with lightning-fast HMR. Go-to bundler for modern React and Vue projects, dramatically improving dev experience.",
+        "tags": [
+          "Build Tool",
+          "HMR",
+          "ESM",
+          "Rollup"
+        ],
+        "description_es": "Build tool de nueva generación con HMR ultrarrápido. Bundler de cabecera para proyectos modernos de React y Vue; mejora radicalmente la experiencia de desarrollo."
+      },
+      {
+        "title": "Webpack",
+        "icon": "logos:webpack",
+        "color": "#8DD6F9",
+        "proficiency": "intermediate",
+        "url": "https://webpack.js.org",
+        "description": "The classic JavaScript module bundler. Experience configuring loaders, plugins, code splitting, and custom build pipelines for enterprise applications.",
+        "tags": [
+          "Bundler",
+          "Loaders",
+          "Code Splitting",
+          "Optimization"
+        ],
+        "description_es": "El bundler clásico de JavaScript. Experiencia configurando loaders, plugins, code splitting y pipelines de build a medida para aplicaciones empresariales."
+      },
+      {
+        "title": "Gulp.js",
+        "icon": "logos:gulp",
+        "color": "#CF4647",
+        "proficiency": "advanced",
+        "url": "https://gulpjs.com",
+        "description": "Streaming build automation toolkit. Primary build tool at Hangar for compiling SASS, minifying assets, and automating development workflows.",
+        "tags": [
+          "Task Runner",
+          "Streams",
+          "Automation",
+          "Build Pipelines"
+        ],
+        "description_es": "Toolkit de automatización por streams. Herramienta principal de build en Hangar para compilar SASS, minificar assets y automatizar flujos de desarrollo.",
+        "legacy": true
+      },
+      {
+        "title": "GruntJS",
+        "icon": "logos:grunt",
+        "color": "#E48632",
+        "proficiency": "familiar",
+        "url": "https://gruntjs.com",
+        "description": "JavaScript task runner used in legacy project configurations for automating repetitive tasks like minification and CSS compilation.",
+        "tags": [
+          "Task Runner",
+          "Automation",
+          "Legacy",
+          "Config-Based"
+        ],
+        "description_es": "Task runner de JavaScript usado en configuraciones legacy para automatizar tareas repetitivas como minificación y compilación de CSS.",
+        "legacy": true
+      },
+      {
+        "title": "npm",
+        "icon": "logos:npm-icon",
+        "color": "#CB3837",
+        "proficiency": "expert",
+        "url": "https://www.npmjs.com",
+        "description": "Node.js package manager. Daily tool for managing dependencies, running scripts, and working with the largest software registry in existence.",
+        "tags": [
+          "Package Manager",
+          "Scripts",
+          "Registry",
+          "Semver"
+        ],
+        "description_es": "El gestor de paquetes de Node.js. Herramienta diaria para gestionar dependencias, ejecutar scripts y trabajar con el registro de software más grande que existe."
+      },
+      {
+        "title": "yarn",
+        "icon": "logos:yarn",
+        "color": "#2C8EBB",
+        "proficiency": "advanced",
+        "url": "https://yarnpkg.com",
+        "description": "Fast, reliable JavaScript package manager. Used in projects requiring deterministic installs, workspace support, or faster dependency resolution.",
+        "tags": [
+          "Package Manager",
+          "Workspaces",
+          "PnP",
+          "Lock File"
+        ],
+        "description_es": "Gestor de paquetes rápido y confiable. Usado en proyectos que requieren instalaciones deterministas, workspaces o resolución de dependencias más veloz."
+      },
+      {
+        "title": "Netlify",
+        "icon": "logos:netlify",
+        "color": "#00C7B7",
+        "proficiency": "intermediate",
+        "url": "https://www.netlify.com",
+        "description": "Modern web hosting platform for static sites and JAMstack apps. Experience with continuous deployment, form handling, and serverless functions.",
+        "tags": [
+          "Hosting",
+          "CI/CD",
+          "JAMstack",
+          "Edge Functions"
+        ],
+        "description_es": "Plataforma moderna de hosting para sitios estáticos y JAMstack. Experiencia con despliegue continuo, manejo de formularios y funciones serverless."
+      },
+      {
+        "title": "Vercel",
+        "icon": "logos:vercel-icon",
+        "color": "#AAAAAA",
+        "proficiency": "intermediate",
+        "url": "https://vercel.com",
+        "description": "Deployment platform optimized for Next.js. Used for zero-config deployments with edge network, preview environments, and serverless functions.",
+        "tags": [
+          "Hosting",
+          "Edge Network",
+          "Serverless",
+          "Next.js"
+        ],
+        "description_es": "Plataforma de despliegue optimizada para Next.js. Usada para deploys zero-config con edge network, entornos de preview y funciones serverless."
+      },
+      {
+        "title": "Pantheon",
+        "icon": "pantheon",
+        "color": "#EFD01B",
+        "proficiency": "intermediate",
+        "url": "https://pantheon.io",
+        "description": "WebOps platform for WordPress and Drupal. Used at Hangar to manage client environments, deployments, performance optimization, and dev/test/live workflows.",
+        "tags": [
+          "WebOps",
+          "WordPress",
+          "Environments",
+          "CDN"
+        ],
+        "description_es": "Plataforma WebOps para WordPress y Drupal. Usada en Hangar para gestionar entornos de clientes, despliegues, optimización y flujos dev/test/live."
+      },
+      {
+        "title": "Hubspot",
+        "icon": "logos:hubspot",
+        "color": "#FF7A59",
+        "proficiency": "familiar",
+        "url": "https://www.hubspot.com",
+        "description": "CRM and marketing platform. Experience building custom HubSpot CMS templates, modules, and integrating with marketing automation workflows using HubL.",
+        "tags": [
+          "CMS",
+          "CRM",
+          "Templates",
+          "HubL"
+        ],
+        "description_es": "Plataforma CRM y de marketing. Experiencia creando plantillas y módulos del CMS de HubSpot e integraciones de automatización usando HubL."
+      },
+      {
+        "title": "JSON",
+        "icon": "logos:json",
+        "color": "#CCCCCC",
+        "proficiency": "expert",
+        "url": "https://www.json.org",
+        "description": "The universal data interchange format. Ubiquitous in API design, configuration files, and data storage, and essential to every modern web application.",
+        "tags": [
+          "Data Format",
+          "APIs",
+          "Config",
+          "Serialization"
+        ],
+        "description_es": "El formato universal de intercambio de datos. Ubicuo en el diseño de APIs, archivos de configuración y almacenamiento, y esencial en toda aplicación web moderna."
+      }
+    ]
+  }
+]
