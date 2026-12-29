@@ -1,0 +1,9 @@
+{
+  // Redirects eramweb.dev to www.eramweb.dev. It rarely changes, so it is
+  // deployed by hand: npx wrangler deploy -c redirect/wrangler.jsonc
+  "name": "eramweb-apex-redirect",
+  "main": "./index.js",
+  "compatibility_date": "2026-12-28",
+  "routes": [{ "pattern": "eramweb.dev", "custom_domain": true }],
+  "workers_dev": false
+}

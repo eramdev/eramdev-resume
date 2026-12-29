@@ -1,0 +1,8 @@
+{
+  // Static assets only, no Worker script.
+  "name": "eramdev-resume",
+  "compatibility_date": "2026-12-28",
+  "routes": [{ "pattern": "www.eramweb.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": { "directory": "./dist/" }
+}

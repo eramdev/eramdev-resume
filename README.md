@@ -32,3 +32,10 @@ src/
 ├── pages/           # Routes
 └── scripts/         # GSAP animations and scroll scenes
 ```
+
+## Deployment
+
+Hosted on Cloudflare Workers:
+
+- `www.eramweb.dev` — static build (`wrangler.jsonc`). Build: `npm run build`; deploy: `npx wrangler deploy`
+- `eramweb.dev` — redirects to `www` (`redirect/`). Deploy: `npx wrangler deploy -c redirect/wrangler.jsonc`
