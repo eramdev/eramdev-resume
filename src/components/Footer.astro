@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="mono-label">© {year} {t('footer.rights')}</p>
+    <p class="mono-label">© <span data-year>{year}</span> {t('footer.rights')}</p>
     <p class="mono-label footer-note">{t('footer.note')}</p>
     <ul class="footer-links">
       <li><a href="https://github.com/eramdev" rel="noopener">GitHub</a></li>
@@ -17,6 +17,12 @@ const year = new Date().getFullYear();
     </ul>
   </div>
 </footer>
+
+<script>
+  // The page is built once: without this, the year stays at the last build's.
+  const year = document.querySelector('[data-year]');
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>
 
 <style>
   .site-footer {
